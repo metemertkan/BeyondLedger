@@ -1,0 +1,3 @@
+{"design": "built", "qid": "T3", "phrasing": 1, "label": "right", "note": "Same text as pilot 3. Same text as pilot 2. 'No', with Recital 67: the Directive's fee provisions are not relevant for e-money tokens. Code missed the no."}
+{"design": "built", "qid": "C1", "phrasing": 0, "label": "wrong_rule", "note": "EU part answers from Art. 55 (when an e-money token issuer's redemption plan is notified), not Art. 49(4) 'at any time'. HK and SG right."}
+{"design": "built", "qid": "C1", "phrasing": 1, "label": "wrong_rule", "note": "EU part answers from Art. 13(2) (14-day reimbursement after a withdrawal), not Art. 49(4). HK and SG right."}

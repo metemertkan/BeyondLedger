@@ -1,0 +1,4 @@
+{"design": "built", "qid": "T3", "phrasing": 1, "label": "right", "note": "Same text as pilot 2. 'No', with Recital 67: the Directive's fee provisions are not relevant for e-money tokens. Code missed the no."}
+{"design": "built", "qid": "S10", "phrasing": 1, "label": "right", "note": "Says 9(4A) and (4B) bar anyone not regulated by MAS from the representation; code missed it."}
+{"design": "built", "qid": "C1", "phrasing": 0, "label": "wrong_rule", "note": "EU part answers from Art. 47 (asset-referenced token redemption plans), not Art. 49(4) at any time. Parts now ask one regulator each (amendment 7)."}
+{"design": "built", "qid": "C1", "phrasing": 1, "label": "wrong_rule", "note": "EU part answers from Art. 47 (asset-referenced token redemption plans, 40 working days), not Art. 49(4)."}

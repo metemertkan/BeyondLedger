@@ -205,6 +205,30 @@ def single_question(topic: str, reg: str) -> str:
     return f"What do the rules of {REGULATOR_NAMES[reg]} say about {topic}?"
 
 
+# Amendment 8: Acme issues an e-money token (ACEUR). MiCA's Title III (Arts. 16-47) is for asset-referenced tokens;
+# Art. 58 brings back the parts that also bind e-money token issuers (22, 23, 24(3), 35(2), (3), (5), 36, 37, 38, 45).
+# On the pilot, `built` answered from Title III (Art. 35's EUR 350,000 for T5, Art. 47's redemption plans for C1).
+_MICA_ART = re.compile(r"^MiCA Art\. (\d+)(?:\((\d+)\))?")
+_EMT_KEEPS = {22: None, 23: None, 24: {3}, 35: {2, 3, 5}, 36: None, 37: None, 38: None, 45: None}
+
+
+def applies_to_emt(pid: str) -> bool:
+    m = _MICA_ART.match(pid)
+    if not m or not 16 <= int(m.group(1)) <= 47:
+        return True
+    art, par = int(m.group(1)), int(m.group(2)) if m.group(2) else None
+    if art not in _EMT_KEEPS:
+        return False
+    keep = _EMT_KEEPS[art]
+    return keep is None or par in keep
+
+
+def _search_for_acme(qvec: list[float], k: int, regulators: list[str]) -> list[dict]:
+    if regulators != [EU]:
+        return store.search_provisions(qvec, k=k, regulators=regulators)
+    return [r for r in store.search_provisions(qvec, k=4 * k, regulators=regulators) if applies_to_emt(r["pid"])][:k]
+
+
 def built(question: str) -> Result:
     regs = route_rule(question)
     parts, seen, trace = [], [], {"route": regs, "parts": []}
@@ -214,7 +238,7 @@ def built(question: str) -> Result:
         sub = question if len(regs) == 1 else single_question(topic, reg)
         # Amendment 2: vector search inside the regulator, top 8 (the hybrid's full-text half buried the deciding
         # provisions: 11 of 26 reached on the pilot, against 18 of 26 for this).
-        rows = _retrieve(f"search provisions {reg}", store.search_provisions, llm.embed_query(sub), k=8, regulators=[reg])
+        rows = _retrieve(f"search provisions {reg}", _search_for_acme, llm.embed_query(sub), k=8, regulators=[reg])
         context, s = _prov_context(rows)
         seen += s
         raw = _ask(BASE + CITE + f" Answer only about {REGULATOR_NAMES[reg]}.", sub, context)

@@ -1,0 +1,57 @@
+== built: 24 answers to write (0 already in results/ep01/pilot3/answers.jsonl)
+built            H1   p0  right             131.2s
+built            E2   p0  right             131.7s
+built            S3   p0  incomplete        183.2s
+built            S10  p0  right             239.9s
+built            T2   p0  right             120.7s
+built            T1   p0  right             160.8s
+built            T3   p0  right             174.9s
+built            T5   p0  incomplete        128.0s
+built            Z1   p0  right             100.5s
+built            Z3   p0  right             172.7s
+built            E2   p1  right             180.3s
+built            H1   p1  right             191.7s
+built            C3   p0  incomplete        493.4s
+built            S3   p1  incomplete        254.3s
+built            S10  p1  incomplete        240.2s
+built            T1   p1  right             263.7s
+built            T2   p1  right             217.5s
+built            T3   p1  incomplete        194.0s
+built            T5   p1  wrong_rule        278.3s
+built            C1   p0  incomplete       1322.6s
+built            Z1   p1  right             316.1s
+built            Z3   p1  right             156.0s
+built            C3   p1  incomplete        756.8s
+built            C1   p1  incomplete       1020.4s
+Individual Results: Hidden (24 items)
+💡 Set include_item_results=True to view them
+
+──────────────────────────────────────────────────
+🧪 Experiment: ep01 built
+📋 Run name: pilot3 · built - Episode 1, design built:
+24 items
+Evaluations:
+  • wrong_regulator
+  • other_regulator_passages
+  • declined
+  • citations_backed
+  • deciding_reached
+  • right
+  • label
+
+Average Scores:
+  • wrong_regulator: 0.000
+  • other_regulator_passages: 0.000
+  • declined: 0.208
+  • citations_backed: 1.000
+  • deciding_reached: 0.792
+  • right: 0.583
+
+Run Evaluations:
+  • right_rate: 0.583
+  • wrong_regulator_count: 0.000
+  • right_rate_answerable: 0.500
+  • silent_declined_rate: 1.000
+
+🔗 Experiment:
+   http://127.0.0.1:3100/project/beyond-the-ledger/experiments/results?baseline=9c0640b8645edfcf

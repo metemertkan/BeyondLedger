@@ -144,3 +144,11 @@ def test_a_comparison_splits_into_questions_that_name_one_regulator(monkeypatch)
     assert topic == "redemption deadlines"
     sub = single_question(topic, "SG")
     assert route_rule(sub) == ["SG"] and "redemption deadlines" in sub
+
+
+def test_built_leaves_out_mica_title_iii_except_what_art_58_applies_to_e_money_tokens():
+    from ledger.designs import applies_to_emt
+    assert not applies_to_emt("MiCA Art. 35(1)") and not applies_to_emt("MiCA Art. 47(3)") and not applies_to_emt("MiCA Art. 39(2)")
+    assert applies_to_emt("MiCA Art. 35(2)") and applies_to_emt("MiCA Art. 36(1)") and applies_to_emt("MiCA Art. 45(7)")
+    assert applies_to_emt("MiCA Art. 49(4)") and applies_to_emt("MiCA Recital (67)") and applies_to_emt("HKMA GL 3.3.3")
+    assert all(applies_to_emt(p) for q in QUESTIONS for p in q.cite.get("EU", []))

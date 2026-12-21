@@ -121,6 +121,15 @@ def summarise(run: Path) -> str:
             ks = [r for r in by[d] if r["kind"] == k]
             cells.append(pct(sum(r["label"] == "right" for r in ks), len(ks)))
         out.append(f"| {d} | " + " | ".join(cells) + " |")
+    from ledger.questions import PILOT
+    if any(r["qid"] in PILOT for r in rows) and any(r["qid"] not in PILOT for r in rows):
+        out += ["", "## Right answers: the pilot's 12 questions vs the 36 the pilots never used", "",
+                "| Design | pilot questions | unseen questions |", "| :-- | --: | --: |"]
+        for d in designs:
+            seen_q = [r for r in by[d] if r["qid"] in PILOT]
+            unseen = [r for r in by[d] if r["qid"] not in PILOT]
+            out.append(f"| {d} | {pct(sum(r['label'] == 'right' for r in seen_q), len(seen_q))} | "
+                       f"{pct(sum(r['label'] == 'right' for r in unseen), len(unseen))} |")
     out += ["", "## Retrieval", "", "Deciding provision in what the model saw (per regulator asked), and passages from a "
             "regulator the question didn't ask about (single and trap questions).", "",
             "| Design | deciding provision reached | other-regulator passages (avg of 5+) |", "| :-- | --: | --: |"]
