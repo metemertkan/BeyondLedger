@@ -35,6 +35,14 @@ def texts_for(seen: list[dict], prov: dict[str, str], chunk: dict[int, str]) -> 
     return out
 
 
+def check_index(answers: list[dict], prov: dict[str, str], chunk: dict[int, str]) -> None:
+    """A run is judged against the index it was answered from: chunk ids and provision ids change when it is rebuilt."""
+    missing = sorted({s["ref"] for a in answers for s in a.get("seen", [])
+                      if (int(s["ref"].split()[1]) not in chunk if s["ref"].startswith("chunk ") else s["ref"] not in prov)})
+    if missing:
+        sys.exit(f"{len(missing)} passages these answers saw are not in the current index (rebuilt since?), e.g. {missing[:3]}")
+
+
 def main(run_name: str, workers: int = 4) -> None:
     run = ROOT / "results" / "ep01" / run_name
     answers = [json.loads(l) for l in (run / "answers.jsonl").read_text().splitlines() if l.strip()]
@@ -47,6 +55,10 @@ def main(run_name: str, workers: int = 4) -> None:
     with store.connect() as conn:
         prov = dict(conn.execute("SELECT pid, text FROM provisions").fetchall())
         chunk = dict(conn.execute("SELECT cid, text FROM chunks").fetchall())
+    check_index(answers, prov, chunk)
+    stamp = run / "index_fingerprint.txt"
+    if stamp.exists() and stamp.read_text().strip() != store.fingerprint():
+        sys.exit("the index has changed since this run was answered (index_fingerprint.txt)")
     lf = client() if enabled() else None
     todo = [a for a in answers if (a["design"], a["qid"], a["phrasing"]) not in done]
     print(f"{len(todo)} answers to judge ({len(done)} done)", flush=True)

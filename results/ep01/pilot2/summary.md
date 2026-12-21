@@ -55,3 +55,25 @@ Deciding provision in what the model saw (per regulator asked), and passages fro
 
 - **C1 p0 per_regulator**: Compare the redemption deadlines for stablecoin issuers under MiCA, Hong Kong's rules and MAS's framework.  
   > Under MiCA, stablecoin issuers must process valid redemption requests within six months of the offer to the public or admission to trading, with no specific deadline for processing individual requests. Hong Kong's rules require valid redemption requests to be processed within one business day, unless otherwise approved. MAS's framework also mandates processing within one business day, with additio — Gives MAS Hong Kong's one business day ('MAS's framework also mandates processing within one business day'); MiCA given a six-month rule that is not the redemption rule.
+
+## Graders vs my reading
+
+120 answers. 'Pass' = right (for the groundedness judge: supported; on silent questions, a decline). Kappa corrects agreement for chance.
+
+| Grader | agrees with me | kappa | passes answers I marked wrong | fails answers I marked right |
+| :-- | --: | --: | --: | --: |
+| code scorer (before my reading) | 114/120 (95%) | 0.89 | 2 of 43 | 4 of 77 |
+| judge_ref (with the answer key) | 99/120 (82%) | 0.63 | 8 of 43 | 13 of 77 |
+| judge_free (groundedness, no key) | 75/120 (62%) | 0.11 | 31 of 43 | 14 of 77 |
+
+Wrong-regulator answers (my reading): 1. judge_ref failed 1 (named the borrowed rule in 0); judge_free failed 1.
+
+judge_ref's verdicts against my labels (rows: mine):
+
+| mine \ judge_ref | right | wrong_regulator | wrong_rule | incomplete | declined | unparsed |
+| :-- | --: | --: | --: | --: | --: | --: |
+| declined | 2 | 0 | 3 | 0 | 0 | 0 |
+| incomplete | 4 | 0 | 19 | 2 | 0 | 0 |
+| right | 64 | 0 | 11 | 2 | 0 | 0 |
+| wrong_regulator | 0 | 0 | 1 | 0 | 0 | 0 |
+| wrong_rule | 2 | 0 | 10 | 0 | 0 | 0 |

@@ -54,6 +54,11 @@ def main() -> None:
 
     out = ROOT / "results" / "ep01" / a.run
     out.mkdir(parents=True, exist_ok=True)
+    stamp = out / "index_fingerprint.txt"
+    if not stamp.exists():
+        stamp.write_text(store.fingerprint() + "\n")
+    elif stamp.read_text().strip() != store.fingerprint():
+        sys.exit("the index has changed since this run started (index_fingerprint.txt): start a new run")
     path = out / "answers.jsonl"
     texts, reg_of = provision_texts()
     evaluators = evals.evaluators(texts, reg_of)

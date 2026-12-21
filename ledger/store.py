@@ -88,3 +88,15 @@ def _or_query(question: str) -> str:
     """The question's content words joined with OR: a full-text match on any of them, ranked by how many and how close."""
     words = [w for w in "".join(c if c.isalnum() else " " for c in question.lower()).split() if w not in STOP and len(w) > 2]
     return " or ".join(words) if words else question
+
+
+def fingerprint() -> str:
+    """A hash of every provision and chunk id with its text: a run's answers are only judged against the same index."""
+    import hashlib
+    h = hashlib.sha256()
+    with connect() as conn:
+        for (pid, text) in conn.execute("SELECT pid, text FROM provisions ORDER BY pid"):
+            h.update(f"p|{pid}|{text}\n".encode())
+        for (cid, text) in conn.execute("SELECT cid, text FROM chunks ORDER BY cid"):
+            h.update(f"c|{cid}|{text}\n".encode())
+    return h.hexdigest()[:16]

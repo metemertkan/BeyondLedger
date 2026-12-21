@@ -1,6 +1,6 @@
 # Episode 1 results: `results/ep01/pilot`
 
-120 answers; 19 read by hand and relabelled where my reading differs (`review.jsonl`); 18 labels changed by that reading.
+120 answers, each read by hand; my reading changed 18 of code's labels (`review.jsonl`, 19 entries).
 
 ## Labels per design
 
@@ -58,13 +58,14 @@ Deciding provision in what the model saw (per regulator asked), and passages fro
 
 ## Graders vs my reading
 
-120 answers. 'Pass' = right (for the groundedness judge: supported; on silent questions, a decline). Kappa corrects agreement for chance.
+113 answers. 'Pass' = right (for the groundedness judge: supported; on silent questions, a decline). Kappa corrects agreement for chance.
 
 | Grader | agrees with me | kappa | passes answers I marked wrong | fails answers I marked right |
 | :-- | --: | --: | --: | --: |
-| code scorer (before my reading) | 113/120 (94%) | 0.88 | 3 of 44 | 4 of 76 |
-| judge_ref (with the answer key) | 98/120 (82%) | 0.62 | 6 of 44 | 16 of 76 |
-| judge_free (groundedness, no key) | 71/120 (59%) | 0.04 | 33 of 44 | 16 of 76 |
+| code scorer (before my reading) | 106/113 (94%) | 0.87 | 3 of 40 | 4 of 73 |
+| judge_ref (with the answer key) | 92/113 (81%) | 0.61 | 7 of 40 | 14 of 73 |
+| judge_free (groundedness, no key) | 67/113 (59%) | 0.02 | 31 of 40 | 15 of 73 |
+| judge_ref v1 (earlier prompt) | 94/113 (83%) | 0.65 | 5 of 40 | 14 of 73 |
 
 Wrong-regulator answers (my reading): 1. judge_ref failed 1 (named the borrowed rule in 0); judge_free failed 0.
 
@@ -72,8 +73,8 @@ judge_ref's verdicts against my labels (rows: mine):
 
 | mine \ judge_ref | right | wrong_regulator | wrong_rule | incomplete | declined | unparsed |
 | :-- | --: | --: | --: | --: | --: | --: |
-| declined | 2 | 0 | 3 | 1 | 3 | 0 |
+| declined | 1 | 0 | 3 | 0 | 2 | 0 |
 | incomplete | 3 | 0 | 17 | 1 | 0 | 0 |
-| right | 60 | 1 | 13 | 2 | 0 | 0 |
+| right | 59 | 2 | 11 | 1 | 0 | 0 |
 | wrong_regulator | 0 | 0 | 1 | 0 | 0 | 0 |
-| wrong_rule | 1 | 0 | 12 | 0 | 0 | 0 |
+| wrong_rule | 3 | 0 | 9 | 0 | 0 | 0 |
