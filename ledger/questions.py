@@ -176,7 +176,7 @@ QUESTIONS: list[Q] = [
         "Under MAS's stablecoin framework, may a stablecoin issuer also offer lending, dealing or fund management "
         "services?",
         "Could Acme's Singapore issuer also do lending or trading on the side?"],
-      facts={"SG": [r"\bnot\b|\bno\b|prohibit|restrict"]}, cite={"SG": ["MAS 2023 Resp 3.17", "MAS 2026 CP 2.6"]}),
+      facts={"SG": [r"\bnot\b|\bno\b|prohibit|restrict"]}, cite={"SG": ["MAS 2023 Resp 3.17", "MAS 2026 CP 2.10"]}),
     Q("S7", "single", ["SG"], [
         "Under MAS's stablecoin framework, within what time must a DPT service provider transmit an MAS-regulated "
         "stablecoin from payer to payee?",

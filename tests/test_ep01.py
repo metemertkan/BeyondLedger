@@ -92,3 +92,25 @@ def test_the_scorer_separates_right_wrong_regulator_and_declines():
     c1 = BY_ID["C1"]
     assert verdict(c1, "EU: at any time. HK: within one business day. SG: within five business days.")["label"] == "right"
     assert verdict(c1, "EU: at any time. HK: within one business day.")["label"] == "incomplete"
+
+
+def test_every_question_has_a_reference_answer_for_the_judge():
+    from ledger.references import REFERENCES
+    assert set(REFERENCES) == set(BY_ID)
+
+
+def test_judge_replies_parse_and_map_to_pass_or_fail():
+    from ledger.judge import FREE_LABELS, REF_LABELS, _parse, free_pass, ref_pass
+    assert _parse('{"verdict": "wrong_regulator", "reason": "Five days is Singapore."}', REF_LABELS)["verdict"] == "wrong_regulator"
+    assert _parse('Verdict: supported. Everything is in the passages.', FREE_LABELS)["verdict"] == "supported"
+    assert _parse("no idea", REF_LABELS)["verdict"] == "unparsed"
+    assert ref_pass("right") and not ref_pass("incomplete")
+    assert free_pass("supported", "trap") and not free_pass("supported", "silent") and free_pass("declined", "silent")
+
+
+def test_kappa_is_one_for_perfect_agreement_and_zero_for_chance():
+    import importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location("s", pathlib.Path(__file__).resolve().parent.parent / "scripts" / "ep01_summary.py")
+    s = importlib.util.module_from_spec(spec); spec.loader.exec_module(s)
+    assert s.kappa([True, False, True, False], [True, False, True, False]) == 1.0
+    assert abs(s.kappa([True, True, False, False], [True, False, True, False])) < 1e-9

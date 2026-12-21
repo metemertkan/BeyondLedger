@@ -71,6 +71,7 @@ EPISODES: list[dict] = [
             "Right law, wrong rule",
             "Declined, where the law is silent and where it isn't",
             "Citations whose text doesn't contain what the answer claims",
+            "How far two LLM judges agree with my reading: one given the answer key, one checking groundedness only",
         ],
         "designs": [
             design(1, "one index", "All three texts in one vector index; the five nearest chunks go to the model."),
@@ -103,7 +104,7 @@ EPISODES: list[dict] = [
                    "annex-c_consolidated-ps-act-amendment_vfinal.pdf"),
         ],
         "stack": ["qwen3:8b (Ollama, CPU)", "bge-m3", "Postgres + pgvector", "Postgres full-text search",
-                  "Langfuse (self-hosted): dataset, experiments, evaluators"],
+                  "Langfuse (self-hosted): dataset, experiments, evaluators", "LLM-as-judge, calibrated"],
         "facts": [], "found": [], "code": [],
     },
     {
