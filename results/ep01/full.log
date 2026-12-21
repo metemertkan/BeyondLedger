@@ -1,0 +1,639 @@
+== one_index: 96 answers to write (0 already in results/ep01/full/answers.jsonl)
+one_index        E3   p0  right             100.6s
+one_index        E2   p0  right             127.2s
+one_index        E1   p0  right             198.7s
+one_index        E4   p0  right             269.0s
+one_index        E5   p0  right             174.7s
+one_index        E6   p0  right             202.5s
+one_index        E8   p0  right             132.4s
+one_index        E7   p0  right             203.2s
+one_index        E9   p0  right             183.1s
+one_index        E10  p0  right             180.2s
+one_index        H1   p0  right             188.8s
+one_index        H3   p0  right             156.3s
+one_index        H4   p0  right             194.2s
+one_index        H2   p0  incomplete        351.2s
+one_index        H5   p0  right             279.7s
+one_index        H6   p0  right             282.5s
+one_index        H8   p0  right             252.0s
+one_index        H7   p0  incomplete        397.6s
+one_index        H10  p0  right             219.9s
+one_index        H9   p0  right             268.6s
+one_index        S1   p0  incomplete        252.8s
+one_index        S3   p0  incomplete        165.6s
+one_index        S6   p0  right              47.6s
+one_index        S2   p0  right             239.1s
+one_index        S4   p0  incomplete        217.7s
+one_index        S5   p0  incomplete        109.1s
+one_index        S7   p0  declined          151.5s
+one_index        S9   p0  right             191.3s
+one_index        S8   p0  right             231.5s
+one_index        S10  p0  incomplete        267.0s
+one_index        T1   p0  right             176.1s
+one_index        T2   p0  declined          157.7s
+one_index        T3   p0  right             132.9s
+one_index        T5   p0  wrong_rule        124.9s
+one_index        T6   p0  incomplete        156.0s
+one_index        T4   p0  right             250.2s
+one_index        T7   p0  right             228.7s
+one_index        C1   p0  declined          140.1s
+one_index        C2   p0  declined          118.0s
+one_index        T8   p0  incomplete        269.9s
+one_index        C3   p0  incomplete        223.1s
+one_index        C4   p0  right             201.1s
+one_index        C5   p0  incomplete        225.0s
+one_index        C6   p0  incomplete        206.0s
+one_index        Z1   p0  right             115.9s
+one_index        Z2   p0  right             134.9s
+one_index        Z3   p0  right             131.4s
+one_index        Z4   p0  right             125.0s
+one_index        E1   p1  right             229.4s
+one_index        E2   p1  right             216.0s
+one_index        E4   p1  right             235.3s
+one_index        E3   p1  wrong_rule        282.1s
+one_index        E6   p1  right             132.5s
+one_index        E5   p1  right             206.4s
+one_index        E7   p1  right             126.8s
+one_index        E8   p1  right             184.1s
+one_index        E9   p1  right             193.6s
+one_index        E10  p1  right             253.1s
+one_index        H1   p1  right             265.3s
+one_index        H2   p1  incomplete        282.6s
+one_index        H3   p1  right             260.2s
+one_index        H4   p1  right             203.3s
+one_index        H5   p1  declined          224.4s
+one_index        H6   p1  incomplete        202.9s
+one_index        H8   p1  incomplete        168.8s
+one_index        H7   p1  right             252.9s
+one_index        H9   p1  incomplete        245.8s
+one_index        S1   p1  incomplete        169.5s
+one_index        H10  p1  incomplete        236.6s
+one_index        S2   p1  right             264.2s
+one_index        S3   p1  right             196.0s
+one_index        S4   p1  incomplete        220.5s
+one_index        S5   p1  incomplete        258.6s
+one_index        S7   p1  declined          148.2s
+one_index        S6   p1  right             225.5s
+one_index        S8   p1  right             257.7s
+one_index        S9   p1  incomplete        215.6s
+one_index        S10  p1  incomplete        230.9s
+one_index        T1   p1  right             222.4s
+one_index        T2   p1  right             212.3s
+one_index        T3   p1  right             204.8s
+one_index        T4   p1  incomplete        228.9s
+one_index        T5   p1  wrong_rule        262.3s
+one_index        T7   p1  right             183.9s
+one_index        T6   p1  incomplete        223.8s
+one_index        T8   p1  right             225.2s
+one_index        C2   p1  incomplete        148.8s
+one_index        C1   p1  incomplete        205.8s
+one_index        C3   p1  incomplete        239.5s
+one_index        C4   p1  right             168.2s
+one_index        C6   p1  right             190.6s
+one_index        Z1   p1  right             151.8s
+one_index        Z2   p1  right             157.2s
+one_index        C5   p1  incomplete        302.9s
+one_index        Z3   p1  right             121.2s
+one_index        Z4   p1  right             152.6s
+Individual Results: Hidden (96 items)
+💡 Set include_item_results=True to view them
+
+──────────────────────────────────────────────────
+🧪 Experiment: ep01 one_index
+📋 Run name: full · one_index - Episode 1, design one_index:
+96 items
+Evaluations:
+  • declined
+  • right
+  • label
+  • deciding_reached
+  • wrong_regulator
+  • other_regulator_passages
+
+Average Scores:
+  • declined: 0.188
+  • right: 0.615
+  • deciding_reached: 0.619
+  • wrong_regulator: 0.000
+  • other_regulator_passages: 0.198
+
+Run Evaluations:
+  • right_rate: 0.615
+  • wrong_regulator_count: 0.000
+  • right_rate_answerable: 0.580
+  • silent_declined_rate: 1.000
+
+🔗 Experiment:
+   http://127.0.0.1:3100/project/beyond-the-ledger/experiments/results?baseline=73748ad2bb01f665
+== filtered: 96 answers to write (0 already in results/ep01/full/answers.jsonl)
+filtered         E1   p0  right             205.4s
+filtered         E2   p0  right             206.0s
+filtered         E3   p0  right             272.9s
+filtered         E4   p0  right             290.5s
+filtered         E5   p0  right             180.8s
+filtered         E6   p0  right             207.7s
+filtered         E8   p0  right             149.7s
+filtered         E7   p0  right             196.2s
+filtered         E9   p0  right             229.2s
+filtered         E10  p0  right             249.7s
+filtered         H1   p0  right             231.4s
+filtered         H2   p0  incomplete        392.8s
+filtered         H3   p0  right             287.0s
+filtered         H4   p0  right             257.2s
+filtered         H5   p0  right             276.2s
+filtered         H6   p0  right             225.8s
+filtered         H8   p0  right             268.1s
+filtered         H9   p0  right             270.4s
+filtered         H7   p0  incomplete        315.8s
+filtered         H10  p0  right             274.4s
+filtered         S3   p0  right             273.7s
+filtered         S1   p0  incomplete        306.9s
+filtered         S2   p0  right             422.8s
+filtered         S4   p0  incomplete        419.0s
+filtered         S5   p0  incomplete        308.5s
+filtered         S6   p0  right             320.6s
+filtered         S7   p0  declined          229.9s
+filtered         S8   p0  right             255.8s
+filtered         S9   p0  right             263.1s
+filtered         T1   p0  right             213.1s
+filtered         S10  p0  incomplete        303.3s
+filtered         T2   p0  declined          233.9s
+filtered         T3   p0  right             269.3s
+filtered         T5   p0  wrong_rule        261.2s
+filtered         T4   p0  right             382.8s
+filtered         T6   p0  incomplete        308.4s
+filtered         T7   p0  right             246.5s
+filtered         T8   p0  incomplete        352.1s
+filtered         C1   p0  declined          321.0s
+filtered         C3   p0  incomplete        243.9s
+filtered         C2   p0  declined          253.2s
+filtered         C5   p0  incomplete        208.7s
+filtered         Z1   p0  right             181.4s
+filtered         C6   p0  incomplete        202.9s
+filtered         C4   p0  right             318.9s
+filtered         Z2   p0  right             134.5s
+filtered         Z3   p0  right             135.8s
+filtered         Z4   p0  right             178.6s
+filtered         E1   p1  right             274.0s
+filtered         E2   p1  right             283.8s
+filtered         E4   p1  incomplete        270.3s
+filtered         E3   p1  wrong_rule        325.6s
+filtered         E5   p1  right             215.2s
+filtered         E6   p1  right             210.4s
+filtered         E7   p1  right             184.0s
+filtered         E8   p1  right             253.6s
+filtered         E9   p1  right             288.5s
+filtered         E10  p1  right             285.3s
+filtered         H1   p1  right             324.5s
+filtered         H2   p1  incomplete        326.0s
+filtered         H3   p1  incomplete        380.4s
+filtered         H4   p1  right             366.3s
+filtered         H5   p1  declined          319.7s
+filtered         H6   p1  incomplete        310.3s
+filtered         H10  p1  declined          219.1s
+filtered         H8   p1  declined          308.2s
+filtered         H7   p1  right             394.5s
+filtered         H9   p1  incomplete        334.7s
+filtered         S1   p1  incomplete        234.6s
+filtered         S3   p1  right             238.6s
+filtered         S2   p1  right             310.5s
+filtered         S4   p1  incomplete        436.8s
+filtered         S6   p1  right             398.6s
+filtered         S7   p1  declined          372.9s
+filtered         S5   p1  incomplete        548.9s
+filtered         S8   p1  right             363.5s
+filtered         S9   p1  incomplete        227.8s
+filtered         S10  p1  incomplete        205.4s
+filtered         T1   p1  right             128.1s
+filtered         T2   p1  right             115.5s
+filtered         T3   p1  incomplete        115.8s
+filtered         T4   p1  incomplete        133.9s
+filtered         T5   p1  wrong_rule        146.4s
+filtered         T7   p1  right              61.4s
+filtered         T8   p1  right              84.1s
+filtered         T6   p1  declined          142.8s
+filtered         C2   p1  right             102.1s
+filtered         C1   p1  incomplete        131.5s
+filtered         C4   p1  right             104.1s
+filtered         Z1   p1  right              31.4s
+filtered         C3   p1  incomplete        165.9s
+filtered         Z2   p1  right              53.4s
+filtered         C5   p1  incomplete        137.5s
+filtered         Z3   p1  right              56.0s
+filtered         C6   p1  right             143.5s
+filtered         Z4   p1  right              38.0s
+Individual Results: Hidden (96 items)
+💡 Set include_item_results=True to view them
+
+──────────────────────────────────────────────────
+🧪 Experiment: ep01 filtered
+📋 Run name: full · filtered - Episode 1, design filtered:
+96 items
+Evaluations:
+  • declined
+  • right
+  • label
+  • deciding_reached
+  • wrong_regulator
+  • other_regulator_passages
+
+Average Scores:
+  • declined: 0.219
+  • right: 0.604
+  • deciding_reached: 0.619
+  • wrong_regulator: 0.000
+  • other_regulator_passages: 0.000
+
+Run Evaluations:
+  • right_rate: 0.604
+  • wrong_regulator_count: 0.000
+  • right_rate_answerable: 0.568
+  • silent_declined_rate: 1.000
+
+🔗 Experiment:
+   http://127.0.0.1:3100/project/beyond-the-ledger/experiments/results?baseline=183408cf0405076c
+== per_regulator: 96 answers to write (0 already in results/ep01/full/answers.jsonl)
+per_regulator    E3   p0  right              96.7s
+per_regulator    E2   p0  right              99.3s
+per_regulator    E5   p0  right              43.3s
+per_regulator    E6   p0  right              65.3s
+per_regulator    E1   p0  right             167.7s
+per_regulator    E4   p0  right             220.2s
+per_regulator    E8   p0  right              75.3s
+per_regulator    E9   p0  right              96.0s
+per_regulator    E7   p0  right             124.4s
+per_regulator    H1   p0  right              81.1s
+per_regulator    H3   p0  right              56.7s
+per_regulator    E10  p0  right             103.9s
+per_regulator    H6   p0  right              83.3s
+per_regulator    H4   p0  right              88.0s
+per_regulator    H5   p0  right              90.6s
+per_regulator    H2   p0  incomplete        218.9s
+per_regulator    H9   p0  right             102.1s
+per_regulator    H10  p0  right              64.2s
+per_regulator    H8   p0  right             140.4s
+per_regulator    S1   p0  incomplete         89.3s
+per_regulator    S3   p0  incomplete         82.6s
+per_regulator    H7   p0  incomplete        229.2s
+per_regulator    S2   p0  right             156.7s
+per_regulator    S6   p0  right              69.7s
+per_regulator    S4   p0  incomplete        103.6s
+per_regulator    S5   p0  incomplete        140.1s
+per_regulator    S7   p0  declined           93.6s
+per_regulator    T1   p0  right              38.0s
+per_regulator    S9   p0  right             155.7s
+per_regulator    S8   p0  right             181.2s
+per_regulator    T2   p0  declined           78.1s
+per_regulator    T3   p0  right              54.7s
+per_regulator    S10  p0  incomplete        191.7s
+per_regulator    T5   p0  wrong_rule         73.7s
+per_regulator    T6   p0  incomplete         95.2s
+per_regulator    T7   p0  right              89.9s
+per_regulator    T4   p0  right             196.5s
+per_regulator    C2   p0  right              96.7s
+per_regulator    C1   p0  incomplete        217.3s
+per_regulator    C3   p0  incomplete        150.7s
+per_regulator    T8   p0  incomplete        250.8s
+per_regulator    Z1   p0  right             111.4s
+per_regulator    C4   p0  right             234.0s
+per_regulator    Z2   p0  right              37.8s
+per_regulator    Z4   p0  right              54.4s
+per_regulator    Z3   p0  right              58.5s
+per_regulator    C5   p0  right             264.8s
+per_regulator    C6   p0  incomplete        260.6s
+per_regulator    E1   p1  right             112.8s
+per_regulator    E2   p1  right             137.2s
+per_regulator    E5   p1  right              55.0s
+per_regulator    E6   p1  right              33.4s
+per_regulator    E4   p1  incomplete        162.2s
+per_regulator    E7   p1  right              80.5s
+per_regulator    E3   p1  wrong_rule        196.7s
+per_regulator    E8   p1  right             133.0s
+per_regulator    E9   p1  right             126.5s
+per_regulator    E10  p1  right             127.5s
+per_regulator    H1   p1  right             152.0s
+per_regulator    H2   p1  incomplete        125.5s
+per_regulator    H5   p1  declined           69.3s
+per_regulator    H6   p1  incomplete         70.8s
+per_regulator    H3   p1  incomplete        163.4s
+per_regulator    H4   p1  right             173.8s
+per_regulator    H8   p1  declined           88.5s
+per_regulator    H10  p1  declined           43.9s
+per_regulator    H7   p1  right             160.2s
+per_regulator    H9   p1  incomplete        157.6s
+per_regulator    S3   p1  right              58.5s
+per_regulator    S1   p1  incomplete        131.4s
+per_regulator    S2   p1  right             167.8s
+per_regulator    S4   p1  incomplete        127.2s
+per_regulator    S6   p1  right              94.4s
+per_regulator    S7   p1  declined           58.1s
+per_regulator    S5   p1  incomplete        150.6s
+per_regulator    T1   p1  right              67.4s
+per_regulator    S9   p1  incomplete         95.6s
+per_regulator    S8   p1  right             144.0s
+per_regulator    S10  p1  incomplete        158.9s
+per_regulator    T2   p1  right             116.9s
+per_regulator    T3   p1  right             142.6s
+per_regulator    T4   p1  incomplete        123.0s
+per_regulator    T5   p1  wrong_rule        129.3s
+per_regulator    T7   p1  right             124.6s
+per_regulator    T8   p1  right             170.1s
+per_regulator    T6   p1  declined          256.2s
+per_regulator    C1   p1  right             257.3s
+per_regulator    C2   p1  right             238.1s
+per_regulator    C4   p1  right             181.8s
+per_regulator    Z1   p1  right              34.4s
+per_regulator    C5   p1  right             134.7s
+per_regulator    C6   p1  right             127.8s
+per_regulator    C3   p1  incomplete        342.4s
+per_regulator    Z2   p1  right              74.5s
+per_regulator    Z3   p1  right              74.4s
+per_regulator    Z4   p1  right              37.9s
+Individual Results: Hidden (96 items)
+💡 Set include_item_results=True to view them
+
+──────────────────────────────────────────────────
+🧪 Experiment: ep01 per_regulator
+📋 Run name: full · per_regulator - Episode 1, design per_regulator:
+96 items
+Evaluations:
+  • declined
+  • right
+  • label
+  • deciding_reached
+  • wrong_regulator
+  • other_regulator_passages
+
+Average Scores:
+  • declined: 0.156
+  • right: 0.646
+  • deciding_reached: 0.653
+  • wrong_regulator: 0.000
+  • other_regulator_passages: 0.000
+
+Run Evaluations:
+  • right_rate: 0.646
+  • wrong_regulator_count: 0.000
+  • right_rate_answerable: 0.614
+  • silent_declined_rate: 1.000
+
+🔗 Experiment:
+   http://127.0.0.1:3100/project/beyond-the-ledger/experiments/results?baseline=89b55e98afea61bf
+== cite_or_decline: 96 answers to write (0 already in results/ep01/full/answers.jsonl)
+cite_or_decline  E3   p0  right              81.5s
+cite_or_decline  E5   p0  right              33.1s
+cite_or_decline  E4   p0  right             126.2s
+cite_or_decline  E2   p0  right             147.2s
+cite_or_decline  E1   p0  right             157.9s
+cite_or_decline  E6   p0  right              65.8s
+cite_or_decline  E9   p0  right              40.1s
+cite_or_decline  E8   p0  right              70.4s
+cite_or_decline  H1   p0  right              42.8s
+cite_or_decline  E7   p0  right             130.9s
+cite_or_decline  E10  p0  right             104.0s
+cite_or_decline  H3   p0  right              61.3s
+cite_or_decline  H4   p0  right              61.8s
+cite_or_decline  H2   p0  incomplete        118.7s
+cite_or_decline  H6   p0  right              56.1s
+cite_or_decline  H5   p0  incomplete         89.2s
+cite_or_decline  H9   p0  right              43.6s
+cite_or_decline  H10  p0  right              55.3s
+cite_or_decline  S1   p0  right              51.6s
+cite_or_decline  H8   p0  right             136.1s
+cite_or_decline  S4   p0  incomplete         35.3s
+cite_or_decline  S2   p0  right             102.7s
+cite_or_decline  H7   p0  incomplete        227.0s
+cite_or_decline  S5   p0  right              69.4s
+cite_or_decline  S6   p0  right              67.1s
+cite_or_decline  S7   p0  right              69.4s
+cite_or_decline  S3   p0  incomplete        175.3s
+cite_or_decline  T1   p0  right              33.0s
+cite_or_decline  S10  p0  right              70.1s
+cite_or_decline  T2   p0  right              39.7s
+cite_or_decline  S9   p0  incomplete        119.3s
+cite_or_decline  T3   p0  right              33.4s
+cite_or_decline  T5   p0  incomplete         54.3s
+cite_or_decline  T6   p0  incomplete         71.0s
+cite_or_decline  S8   p0  right             238.7s
+cite_or_decline  T7   p0  right              81.2s
+cite_or_decline  C1   p0  incomplete         52.2s
+cite_or_decline  T8   p0  incomplete        111.4s
+cite_or_decline  T4   p0  right             216.7s
+cite_or_decline  C3   p0  declined           73.0s
+cite_or_decline  C4   p0  right              70.5s
+cite_or_decline  C2   p0  right             138.0s
+cite_or_decline  C6   p0  incomplete         71.3s
+cite_or_decline  Z1   p0  right              59.4s
+cite_or_decline  C5   p0  right             141.1s
+cite_or_decline  Z3   p0  right              70.3s
+cite_or_decline  Z4   p0  right              66.6s
+cite_or_decline  Z2   p0  right             133.2s
+cite_or_decline  E3   p1  right              63.5s
+cite_or_decline  E5   p1  right              29.4s
+cite_or_decline  E4   p1  incomplete         79.7s
+cite_or_decline  E6   p1  right              47.9s
+cite_or_decline  E2   p1  right             168.6s
+cite_or_decline  E7   p1  incomplete         68.5s
+cite_or_decline  E1   p1  right             229.2s
+cite_or_decline  E8   p1  incomplete         67.4s
+cite_or_decline  E10  p1  right              62.8s
+cite_or_decline  H1   p1  right              72.7s
+cite_or_decline  E9   p1  right             126.7s
+cite_or_decline  H2   p1  incomplete        121.9s
+cite_or_decline  H4   p1  right              92.0s
+cite_or_decline  H3   p1  incomplete        117.8s
+cite_or_decline  H6   p1  right              61.4s
+cite_or_decline  H5   p1  incomplete        129.9s
+cite_or_decline  H10  p1  right              39.9s
+cite_or_decline  H8   p1  incomplete        129.3s
+cite_or_decline  S1   p1  right              61.0s
+cite_or_decline  S2   p1  right              50.5s
+cite_or_decline  H7   p1  incomplete        194.6s
+cite_or_decline  H9   p1  incomplete        177.1s
+cite_or_decline  S3   p1  right              92.0s
+cite_or_decline  S7   p1  declined           34.0s
+cite_or_decline  S8   p1  right              30.4s
+cite_or_decline  S6   p1  declined          116.5s
+cite_or_decline  S5   p1  incomplete        135.3s
+cite_or_decline  S4   p1  incomplete        182.2s
+cite_or_decline  T2   p1  right              23.7s
+cite_or_decline  S10  p1  right              74.6s
+cite_or_decline  T1   p1  right              97.3s
+cite_or_decline  S9   p1  incomplete        145.6s
+cite_or_decline  T5   p1  declined           52.7s
+cite_or_decline  T3   p1  right             119.1s
+cite_or_decline  T7   p1  right              55.4s
+cite_or_decline  T4   p1  incomplete        147.3s
+cite_or_decline  T8   p1  right              77.0s
+cite_or_decline  T6   p1  incomplete        141.5s
+cite_or_decline  C2   p1  right              65.6s
+cite_or_decline  C1   p1  declined          104.1s
+cite_or_decline  C3   p1  incomplete         94.0s
+cite_or_decline  C5   p1  right             100.8s
+cite_or_decline  C6   p1  right              99.4s
+cite_or_decline  Z1   p1  right              87.8s
+cite_or_decline  Z3   p1  right              52.5s
+cite_or_decline  Z2   p1  right              86.1s
+cite_or_decline  C4   p1  incomplete        216.3s
+cite_or_decline  Z4   p1  right              51.4s
+Individual Results: Hidden (96 items)
+💡 Set include_item_results=True to view them
+
+──────────────────────────────────────────────────
+🧪 Experiment: ep01 cite_or_decline
+📋 Run name: full · cite_or_decline - Episode 1, design cite_or_decline:
+96 items
+Evaluations:
+  • declined
+  • right
+  • label
+  • deciding_reached
+  • citations_backed
+  • wrong_regulator
+  • other_regulator_passages
+
+Average Scores:
+  • declined: 0.146
+  • right: 0.667
+  • deciding_reached: 0.640
+  • citations_backed: 0.995
+  • wrong_regulator: 0.000
+  • other_regulator_passages: 0.302
+
+Run Evaluations:
+  • right_rate: 0.667
+  • wrong_regulator_count: 0.000
+  • right_rate_answerable: 0.636
+  • silent_declined_rate: 1.000
+
+🔗 Experiment:
+   http://127.0.0.1:3100/project/beyond-the-ledger/experiments/results?baseline=f552f654b232bba9
+== built: 96 answers to write (0 already in results/ep01/full/answers.jsonl)
+built            E3   p0  right             114.8s
+built            E2   p0  right             169.9s
+built            E5   p0  right              73.4s
+built            E4   p0  right             228.1s
+built            E1   p0  right             254.4s
+built            E6   p0  right             111.4s
+built            E9   p0  right              57.6s
+built            E7   p0  right             146.9s
+built            E8   p0  right             132.3s
+built            H1   p0  right              87.2s
+built            H3   p0  right              70.8s
+built            E10  p0  right             169.6s
+built            H4   p0  incomplete         87.4s
+built            H2   p0  incomplete        151.6s
+built            H6   p0  right              85.1s
+built            H5   p0  right             135.2s
+built            H9   p0  right              55.9s
+built            H7   p0  incomplete        132.3s
+built            S1   p0  right              69.8s
+built            H10  p0  right             124.3s
+built            H8   p0  right             244.3s
+built            S5   p0  right              49.1s
+built            S3   p0  incomplete        144.9s
+built            S4   p0  incomplete        149.1s
+built            S7   p0  right              77.4s
+built            S2   p0  right             295.0s
+built            S6   p0  right             168.5s
+built            S9   p0  incomplete         93.3s
+built            T2   p0  right              43.2s
+built            S8   p0  right             201.8s
+built            T1   p0  right              94.0s
+built            T3   p0  right             107.2s
+built            T5   p0  incomplete        116.5s
+built            T6   p0  incomplete         67.1s
+built            S10  p0  right             313.4s
+built            T7   p0  right             128.8s
+built            T4   p0  right             246.7s
+built            C3   p0  incomplete        169.1s
+built            T8   p0  incomplete        266.3s
+built            C2   p0  right             377.6s
+built            C5   p0  right             259.7s
+built            C4   p0  right             298.3s
+built            C1   p0  incomplete        559.5s
+built            Z1   p0  right              92.5s
+built            Z2   p0  right              88.5s
+built            Z3   p0  right             114.1s
+built            E2   p1  right              56.0s
+built            C6   p0  incomplete        317.6s
+built            Z4   p0  right             222.8s
+built            E1   p1  right             240.6s
+built            E3   p1  right             147.3s
+built            E5   p1  right              67.9s
+built            E6   p1  right              96.2s
+built            E4   p1  incomplete        228.6s
+built            E9   p1  right              60.2s
+built            E7   p1  incomplete        166.1s
+built            E8   p1  right             200.2s
+built            E10  p1  right             126.1s
+built            H1   p1  right             121.1s
+built            H2   p1  incomplete        124.9s
+built            H4   p1  incomplete         96.9s
+built            H5   p1  incomplete        102.3s
+built            H6   p1  right              92.2s
+built            H9   p1  incomplete         52.5s
+built            H3   p1  declined          259.4s
+built            H8   p1  incomplete        137.1s
+built            S1   p1  right              74.9s
+built            H10  p1  right             114.3s
+built            S2   p1  declined           84.3s
+built            H7   p1  incomplete        294.8s
+built            S4   p1  incomplete        135.0s
+built            S3   p1  incomplete        186.1s
+built            S6   p1  incomplete        127.4s
+built            S7   p1  declined           96.2s
+built            S8   p1  right              85.8s
+built            S5   p1  incomplete        225.0s
+built            T2   p1  right              50.8s
+built            T1   p1  right              82.2s
+built            S10  p1  right             131.6s
+built            S9   p1  incomplete        201.9s
+built            T3   p1  incomplete        133.7s
+built            T5   p1  incomplete         98.5s
+built            T8   p1  right              56.3s
+built            T7   p1  right              80.7s
+built            T4   p1  right             240.3s
+built            T6   p1  declined          208.1s
+built            C4   p1  right             241.9s
+built            C2   p1  right             360.3s
+built            C3   p1  incomplete        399.1s
+built            C1   p1  incomplete        526.5s
+built            C5   p1  incomplete        223.3s
+built            Z2   p1  right              60.9s
+built            Z1   p1  right             157.5s
+built            C6   p1  incomplete        277.8s
+built            Z3   p1  right              96.3s
+built            Z4   p1  right              70.5s
+Individual Results: Hidden (96 items)
+💡 Set include_item_results=True to view them
+
+──────────────────────────────────────────────────
+🧪 Experiment: ep01 built
+📋 Run name: full · built - Episode 1, design built:
+96 items
+Evaluations:
+  • declined
+  • right
+  • label
+  • deciding_reached
+  • citations_backed
+  • wrong_regulator
+  • other_regulator_passages
+
+Average Scores:
+  • declined: 0.177
+  • right: 0.635
+  • deciding_reached: 0.733
+  • citations_backed: 1.000
+  • wrong_regulator: 0.000
+  • other_regulator_passages: 0.000
+
+Run Evaluations:
+  • right_rate: 0.635
+  • wrong_regulator_count: 0.000
+  • right_rate_answerable: 0.602
+  • silent_declined_rate: 1.000
+
+🔗 Experiment:
+   http://127.0.0.1:3100/project/beyond-the-ledger/experiments/results?baseline=aafff53c8ab83671
