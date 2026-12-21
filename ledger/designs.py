@@ -181,21 +181,37 @@ def cite_or_decline(question: str) -> Result:
     return Result(" ".join(kept) if kept else DECLINE, seen, {"raw": raw, "dropped": dropped})
 
 
-REWRITE = ("Rewrite the user's question so that it asks about {name} only, keeping its topic and wording where "
-           "possible, and naming {name}. Reply with the rewritten question only.")
+TOPIC = ("The user's question compares jurisdictions. Say what it asks about as a short phrase that names no "
+         "jurisdiction, country, regulator or law. Reply with the phrase only.\n\n"
+         "Example: \"Interest on stablecoins: EU vs Singapore?\" -> interest paid to stablecoin holders")
 
 
-def single_question(question: str, reg: str) -> str:
-    """A comparison split into one question per regulator, by the model (amendment 3: a prefix such as "Answer only
-    for Hong Kong:" left the other regulators in the question, and the answers talked about them)."""
-    return llm.chat(REWRITE.format(name=REGULATOR_NAMES[reg]), question, max_tokens=80, name="rewrite").strip().strip('"')
+def _strip_regulators(text: str) -> str:
+    for pat in KEYWORDS.values():
+        text = re.sub(rf"(?:under|in|for|by|and|vs\.?|versus|,)?\s*(?:the\s+)?(?:{pat})(?:'s)?(?:\s+(?:rules|framework|regime))?",
+                      " ", text, flags=re.I)
+    return re.sub(r"\s+", " ", text).strip(" ,.:;?")
+
+
+def comparison_topic(question: str) -> str:
+    """What a comparison asks about, with no regulator in it: the model names the topic, then any regulator name left
+    in it is removed by keyword (amendment 7: asked to rewrite the comparison for one regulator, qwen3:8b only added
+    that regulator's name and kept the others, so each part still answered the comparison)."""
+    topic = llm.chat(TOPIC, question, max_tokens=60, name="topic").strip().strip('"').strip()
+    return _strip_regulators(topic) or _strip_regulators(question)
+
+
+def single_question(topic: str, reg: str) -> str:
+    return f"What do the rules of {REGULATOR_NAMES[reg]} say about {topic}?"
 
 
 def built(question: str) -> Result:
     regs = route_rule(question)
     parts, seen, trace = [], [], {"route": regs, "parts": []}
+    topic = comparison_topic(question) if len(regs) > 1 else None
+    trace["topic"] = topic
     for reg in regs:
-        sub = question if len(regs) == 1 else single_question(question, reg)
+        sub = question if len(regs) == 1 else single_question(topic, reg)
         # Amendment 2: vector search inside the regulator, top 8 (the hybrid's full-text half buried the deciding
         # provisions: 11 of 26 reached on the pilot, against 18 of 26 for this).
         rows = _retrieve(f"search provisions {reg}", store.search_provisions, llm.embed_query(sub), k=8, regulators=[reg])

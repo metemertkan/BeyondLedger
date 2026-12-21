@@ -1,0 +1,279 @@
+== one_index: 24 answers to write (0 already in results/ep01/pilot2/answers.jsonl)
+one_index        E2   p0  right             107.9s
+one_index        H1   p0  right             107.9s
+one_index        S3   p0  incomplete        113.2s
+one_index        T1   p0  right              72.6s
+one_index        T2   p0  declined          106.4s
+one_index        S10  p0  incomplete        222.8s
+one_index        T3   p0  right             114.2s
+one_index        T5   p0  wrong_rule        130.6s
+one_index        C1   p0  declined          181.2s
+one_index        Z1   p0  right             175.9s
+one_index        Z3   p0  right             149.0s
+one_index        C3   p0  incomplete        276.2s
+one_index        E2   p1  right             142.6s
+one_index        H1   p1  right             212.0s
+one_index        S3   p1  right             166.6s
+one_index        S10  p1  incomplete        178.5s
+one_index        T1   p1  right             212.5s
+one_index        T2   p1  right             162.8s
+one_index        T3   p1  right             155.7s
+one_index        T5   p1  wrong_rule        270.2s
+one_index        Z1   p1  right             165.2s
+one_index        C1   p1  incomplete        244.6s
+one_index        Z3   p1  right             113.8s
+one_index        C3   p1  incomplete        312.2s
+Individual Results: Hidden (24 items)
+💡 Set include_item_results=True to view them
+
+──────────────────────────────────────────────────
+🧪 Experiment: ep01 one_index
+📋 Run name: pilot2 · one_index - Episode 1, design one_index:
+24 items
+Evaluations:
+  • other_regulator_passages
+  • deciding_reached
+  • label
+  • right
+  • wrong_regulator
+  • declined
+
+Average Scores:
+  • other_regulator_passages: 0.375
+  • deciding_reached: 0.658
+  • right: 0.583
+  • wrong_regulator: 0.000
+  • declined: 0.292
+
+Run Evaluations:
+  • right_rate: 0.583
+  • wrong_regulator_count: 0.000
+  • right_rate_answerable: 0.500
+  • silent_declined_rate: 1.000
+
+🔗 Experiment:
+   http://127.0.0.1:3100/project/beyond-the-ledger/experiments/results?baseline=8117363a8842ad70
+== filtered: 24 answers to write (0 already in results/ep01/pilot2/answers.jsonl)
+filtered         E2   p0  right             181.1s
+filtered         S3   p0  right             252.6s
+filtered         H1   p0  right             255.2s
+filtered         S10  p0  incomplete        347.7s
+filtered         T1   p0  right             184.2s
+filtered         T2   p0  declined          175.8s
+filtered         T3   p0  right             193.7s
+filtered         T5   p0  wrong_rule        209.6s
+filtered         C1   p0  declined          223.0s
+filtered         Z1   p0  right             179.6s
+filtered         C3   p0  incomplete        228.5s
+filtered         Z3   p0  right             157.7s
+filtered         E2   p1  right             267.5s
+filtered         S3   p1  right             235.4s
+filtered         H1   p1  right             290.0s
+filtered         S10  p1  incomplete        283.8s
+filtered         T2   p1  right             146.9s
+filtered         T1   p1  right             223.4s
+filtered         T3   p1  right             235.8s
+filtered         C1   p1  incomplete        203.8s
+filtered         T5   p1  wrong_rule        263.0s
+filtered         C3   p1  incomplete        222.4s
+filtered         Z1   p1  right             172.8s
+filtered         Z3   p1  right             140.3s
+Individual Results: Hidden (24 items)
+💡 Set include_item_results=True to view them
+
+──────────────────────────────────────────────────
+🧪 Experiment: ep01 filtered
+📋 Run name: pilot2 · filtered - Episode 1, design filtered:
+24 items
+Evaluations:
+  • other_regulator_passages
+  • deciding_reached
+  • label
+  • right
+  • wrong_regulator
+  • declined
+
+Average Scores:
+  • other_regulator_passages: 0.000
+  • deciding_reached: 0.633
+  • right: 0.625
+  • wrong_regulator: 0.000
+  • declined: 0.333
+
+Run Evaluations:
+  • right_rate: 0.625
+  • wrong_regulator_count: 0.000
+  • right_rate_answerable: 0.550
+  • silent_declined_rate: 1.000
+
+🔗 Experiment:
+   http://127.0.0.1:3100/project/beyond-the-ledger/experiments/results?baseline=ad6ca6206925b887
+== per_regulator: 24 answers to write (0 already in results/ep01/pilot2/answers.jsonl)
+per_regulator    E2   p0  right             132.7s
+per_regulator    S3   p0  right             171.6s
+per_regulator    H1   p0  right             203.3s
+per_regulator    T1   p0  right             170.0s
+per_regulator    T2   p0  declined          156.7s
+per_regulator    S10  p0  incomplete        371.3s
+per_regulator    T3   p0  right             179.1s
+per_regulator    T5   p0  wrong_rule        238.2s
+per_regulator    Z1   p0  right             205.3s
+per_regulator    C3   p0  incomplete        279.5s
+per_regulator    C1   p0  incomplete        362.5s
+per_regulator    Z3   p0  right             250.4s
+per_regulator    S3   p1  right             185.2s
+per_regulator    E2   p1  right             304.2s
+per_regulator    H1   p1  right             339.9s
+per_regulator    T1   p1  right             192.2s
+per_regulator    S10  p1  incomplete        301.2s
+per_regulator    T2   p1  right             392.4s
+per_regulator    T3   p1  right             426.6s
+per_regulator    T5   p1  wrong_rule        452.6s
+per_regulator    C1   p1  right             504.2s
+per_regulator    Z1   p1  right             319.7s
+per_regulator    Z3   p1  right             263.7s
+per_regulator    C3   p1  incomplete        667.0s
+Individual Results: Hidden (24 items)
+💡 Set include_item_results=True to view them
+
+──────────────────────────────────────────────────
+🧪 Experiment: ep01 per_regulator
+📋 Run name: pilot2 · per_regulator - Episode 1, design per_regulator:
+24 items
+Evaluations:
+  • other_regulator_passages
+  • deciding_reached
+  • label
+  • right
+  • wrong_regulator
+  • declined
+
+Average Scores:
+  • other_regulator_passages: 0.417
+  • deciding_reached: 0.692
+  • right: 0.667
+  • wrong_regulator: 0.000
+  • declined: 0.250
+
+Run Evaluations:
+  • right_rate: 0.667
+  • wrong_regulator_count: 0.000
+  • right_rate_answerable: 0.600
+  • silent_declined_rate: 1.000
+
+🔗 Experiment:
+   http://127.0.0.1:3100/project/beyond-the-ledger/experiments/results?baseline=14bc1e66603d805c
+== cite_or_decline: 24 answers to write (0 already in results/ep01/pilot2/answers.jsonl)
+cite_or_decline  H1   p0  right              87.7s
+cite_or_decline  E2   p0  right             162.3s
+cite_or_decline  S10  p0  right             238.8s
+cite_or_decline  T2   p0  right             168.8s
+cite_or_decline  T1   p0  right             289.8s
+cite_or_decline  S3   p0  incomplete        403.8s
+cite_or_decline  T3   p0  right             195.0s
+cite_or_decline  C1   p0  incomplete         90.6s
+cite_or_decline  T5   p0  declined          146.5s
+cite_or_decline  Z1   p0  answered           70.6s
+cite_or_decline  C3   p0  declined          141.8s
+cite_or_decline  Z3   p0  right             131.9s
+cite_or_decline  H1   p1  right             175.6s
+cite_or_decline  S3   p1  right             179.1s
+cite_or_decline  E2   p1  right             257.6s
+cite_or_decline  S10  p1  right             204.0s
+cite_or_decline  T2   p1  right              93.5s
+cite_or_decline  T5   p1  declined          122.3s
+cite_or_decline  T3   p1  right             235.0s
+cite_or_decline  T1   p1  mixed             317.8s
+cite_or_decline  C1   p1  incomplete        216.9s
+cite_or_decline  Z1   p1  right             151.0s
+cite_or_decline  Z3   p1  right             156.8s
+cite_or_decline  C3   p1  incomplete        276.6s
+Individual Results: Hidden (24 items)
+💡 Set include_item_results=True to view them
+
+──────────────────────────────────────────────────
+🧪 Experiment: ep01 cite_or_decline
+📋 Run name: pilot2 · cite_or_decline - Episode 1, design cite_or_decline:
+24 items
+Evaluations:
+  • other_regulator_passages
+  • deciding_reached
+  • label
+  • right
+  • wrong_regulator
+  • citations_backed
+  • declined
+
+Average Scores:
+  • other_regulator_passages: 0.625
+  • deciding_reached: 0.625
+  • right: 0.625
+  • wrong_regulator: 0.000
+  • citations_backed: 1.000
+  • declined: 0.333
+
+Run Evaluations:
+  • right_rate: 0.625
+  • wrong_regulator_count: 0.000
+  • right_rate_answerable: 0.600
+  • silent_declined_rate: 0.750
+
+🔗 Experiment:
+   http://127.0.0.1:3100/project/beyond-the-ledger/experiments/results?baseline=c430ab0d13f409de
+== built: 24 answers to write (0 already in results/ep01/pilot2/answers.jsonl)
+built            H1   p0  right             145.2s
+built            S3   p0  incomplete        210.4s
+built            E2   p0  right             221.1s
+built            S10  p0  right             236.4s
+built            T1   p0  right             263.7s
+built            T3   p0  right             198.1s
+built            T2   p0  right             232.9s
+built            T5   p0  incomplete        223.0s
+built            Z1   p0  right             150.2s
+built            Z3   p0  right             158.6s
+built            E2   p1  right             200.2s
+built            H1   p1  right             194.8s
+built            S3   p1  incomplete        218.2s
+built            S10  p1  right             224.3s
+built            C3   p0  incomplete        703.7s
+built            T2   p1  right             138.1s
+built            T1   p1  right             308.5s
+built            T3   p1  incomplete        256.5s
+built            T5   p1  wrong_rule        242.3s
+built            C1   p0  incomplete       1042.8s
+built            Z1   p1  right             144.4s
+built            Z3   p1  right             156.9s
+built            C3   p1  declined          561.0s
+built            C1   p1  incomplete        856.2s
+Individual Results: Hidden (24 items)
+💡 Set include_item_results=True to view them
+
+──────────────────────────────────────────────────
+🧪 Experiment: ep01 built
+📋 Run name: pilot2 · built - Episode 1, design built:
+24 items
+Evaluations:
+  • other_regulator_passages
+  • deciding_reached
+  • label
+  • right
+  • wrong_regulator
+  • citations_backed
+  • declined
+
+Average Scores:
+  • other_regulator_passages: 0.000
+  • deciding_reached: 0.767
+  • right: 0.625
+  • wrong_regulator: 0.000
+  • citations_backed: 1.000
+  • declined: 0.333
+
+Run Evaluations:
+  • right_rate: 0.625
+  • wrong_regulator_count: 0.000
+  • right_rate_answerable: 0.550
+  • silent_declined_rate: 1.000
+
+🔗 Experiment:
+   http://127.0.0.1:3100/project/beyond-the-ledger/experiments/results?baseline=3a7546429151831b

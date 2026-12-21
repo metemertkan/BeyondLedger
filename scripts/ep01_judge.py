@@ -1,6 +1,7 @@
 """Run both LLM judges on a finished run's answers and attach them to each answer's Langfuse trace: the judge calls as
 observations on that trace, and the verdicts as scores (judge_ref, judge_free; judge_ref_pass, judge_free_pass).
-Writes <run>/judges.jsonl. Resumable.
+Writes <run>/judges.jsonl (each line carries judge_version; keep an older judge's file as judges_v<n>.jsonl).
+Resumable.
 
     uv run python scripts/ep01_judge.py pilot
 """
@@ -18,6 +19,7 @@ from ledger.tracing import client, enabled, load_env  # noqa: E402
 
 load_env()
 from ledger import judge, store  # noqa: E402
+from ledger.designs import cited_ids, sentences  # noqa: E402
 from ledger.questions import BY_ID  # noqa: E402
 
 LOCK = threading.Lock()
@@ -52,12 +54,16 @@ def main(run_name: str, workers: int = 4) -> None:
     def one(a):
         q = BY_ID[a["qid"]]
         deciding = {pid: prov[pid] for reg in q.regulators for pid in q.cite.get(reg, []) if pid in prov}
+        cited = {}
+        for s in sentences(a["answer"]):
+            for pid in cited_ids(s):
+                cited.setdefault(pid, prov.get(pid, ""))
         passages = texts_for(a["seen"], prov, chunk)
         tid = a.get("langfuse_trace_id")
         if lf and tid:
             with lf.start_as_current_observation(trace_context={"trace_id": tid}, name="llm judges", as_type="evaluator",
                                                  input={"answer": a["answer"]}) as obs:
-                ref = judge.judge_ref(q, a["question"], a["answer"], deciding)
+                ref = judge.judge_ref(q, a["question"], a["answer"], deciding, cited)
                 free = judge.judge_free(a["question"], a["answer"], passages)
                 obs.update(output={"judge_ref": ref["verdict"], "judge_free": free["verdict"]})
             for name, v, ok in (("judge_ref", ref, judge.ref_pass(ref["verdict"])),
@@ -67,9 +73,9 @@ def main(run_name: str, workers: int = 4) -> None:
                 lf.create_score(name=f"{name}_pass", value=ok, data_type="BOOLEAN", trace_id=tid,
                                 score_id=f"{name}-pass-{tid}")
         else:
-            ref = judge.judge_ref(q, a["question"], a["answer"], deciding)
+            ref = judge.judge_ref(q, a["question"], a["answer"], deciding, cited)
             free = judge.judge_free(a["question"], a["answer"], passages)
-        rec = {"design": a["design"], "qid": a["qid"], "phrasing": a["phrasing"], "kind": q.kind,
+        rec = {"design": a["design"], "qid": a["qid"], "phrasing": a["phrasing"], "kind": q.kind, "judge_version": judge.JUDGE_VERSION,
                "judge_ref": ref, "judge_free": free}
         with LOCK:
             with path.open("a") as f:

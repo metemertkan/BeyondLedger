@@ -67,6 +67,11 @@ def judges_section(run: Path, rows: list[dict]) -> list[str]:
         "judge_ref (with the answer key)": [ref_pass(j["judge_ref"]["verdict"]) for _, j in pairs],
         "judge_free (groundedness, no key)": [free_pass(j["judge_free"]["verdict"], r["kind"]) for r, j in pairs],
     }
+    for old in sorted(run.glob("judges_v*.jsonl")):
+        prev = {(j["design"], j["qid"], j["phrasing"]): j for j in map(json.loads, old.read_text().splitlines()) if j}
+        if all(k in prev for k in ((r["design"], r["qid"], r["phrasing"]) for r, _ in pairs)):
+            graders[f"judge_ref {old.stem.split('_')[1]} (earlier prompt)"] = [
+                ref_pass(prev[(r["design"], r["qid"], r["phrasing"])]["judge_ref"]["verdict"]) for r, _ in pairs]
     wrong_reg = [(r, j) for r, j in pairs if r["label"] == "wrong_regulator"]
     out = ["", "## Graders vs my reading", "",
            f"{len(pairs)} answers. 'Pass' = right (for the groundedness judge: supported; on silent questions, a "
@@ -102,8 +107,8 @@ def summarise(run: Path) -> str:
     for r in rows:
         by[r["design"]].append(r)
     out = [f"# Episode 1 results: `{run.relative_to(ROOT)}`", "",
-           f"{len(rows)} answers; {sum(r['reviewed'] for r in rows)} read by hand and relabelled where my reading "
-           f"differs (`review.jsonl`); {sum(r['label'] != r['code_label'] for r in rows)} labels changed by that reading.", "",
+           f"{len(rows)} answers, each read by hand; my reading changed {sum(r['label'] != r['code_label'] for r in rows)} "
+           f"of code's labels (`review.jsonl`, {sum(r['reviewed'] for r in rows)} entries).", "",
            "## Labels per design", "", "| Design | " + " | ".join(LABELS) + " | median s |", "| :-- |" + " --: |" * (len(LABELS) + 1)]
     for d in designs:
         c = Counter(r["label"] for r in by[d])

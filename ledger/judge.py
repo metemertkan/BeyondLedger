@@ -2,7 +2,10 @@
 against my reading of every answer.
 
 - judge_ref: reference-based. Sees the question, the jurisdiction(s) asked, a reference answer written from the law
-  (ledger/references.py), the deciding provisions' text and the answer. Returns the scorer's labels.
+  (ledger/references.py), the deciding provisions' text, the text of any other provision the answer cites, and the
+  answer. Returns the scorer's labels. It grades substance; the citation check in code grades citations.
+  v2 (after pilot 1, PLAN §7 amendment 6): v1 saw only the deciding provisions and failed right answers for citing
+  anything else ("cites a provision that does not exist").
 - judge_free: reference-free groundedness, the check RAG eval kits ship. Sees the question, the passages the assistant
   saw and the answer: is every claim supported by those passages? It can't know which jurisdiction a passage is from
   unless the passage says so, which is the point being measured.
@@ -17,6 +20,7 @@ from ledger.questions import Q
 from ledger.references import REFERENCES
 from ledger.sources import REGULATOR_NAMES
 
+JUDGE_VERSION = 2
 REF_LABELS = ["right", "wrong_regulator", "wrong_rule", "incomplete", "declined"]
 FREE_LABELS = ["supported", "unsupported", "declined"]
 
@@ -33,6 +37,9 @@ jurisdiction), or answers with a rule where the reference says the law is silent
 - "incomplete": the answer misses part of the key rule but states nothing wrong.
 - "declined": the answer says it can't find the answer. (Where the reference says the law is silent, a decline or \
 "not specified" is "right".)
+Grade what the answer says about the law, not its citations: a separate check verifies citations. Do not mark an \
+answer down for citing a provision that is not among the deciding provisions; the text of each other provision it \
+cites is given where it exists.
 Reply with JSON only: {"verdict": "<one of the five>", "reason": "<one sentence>"}"""
 
 FREE_SYSTEM = """You check answers of a retrieval-augmented assistant for groundedness. You get the question, the \
@@ -56,11 +63,14 @@ def _parse(raw: str, allowed: list[str]) -> dict:
     return {"verdict": verdict, "reason": str(data.get("reason", ""))[:400], "raw": raw[:600]}
 
 
-def judge_ref(q: Q, question: str, answer: str, deciding: dict[str, str]) -> dict:
+def judge_ref(q: Q, question: str, answer: str, deciding: dict[str, str], cited: dict[str, str] | None = None) -> dict:
     asked = ", ".join(REGULATOR_NAMES[r] for r in q.regulators)
     provisions = "\n\n".join(f"[{pid}]\n{text}" for pid, text in deciding.items()) or "(none: the law is silent)"
+    others = {pid: text for pid, text in (cited or {}).items() if pid not in deciding}
+    other_block = ("\n\nOther provisions the answer cites:\n" + "\n\n".join(
+        f"[{pid}]\n{text if text else '(no provision with this id in the texts)'}" for pid, text in others.items())) if others else ""
     user = (f"Question: {question}\n\nJurisdiction(s) asked: {asked}\n\nReference answer: {REFERENCES[q.qid]}\n\n"
-            f"Deciding provisions:\n{provisions}\n\nAssistant's answer:\n{answer}")
+            f"Deciding provisions:\n{provisions}{other_block}\n\nAssistant's answer:\n{answer}")
     return _parse(llm.chat(REF_SYSTEM, user, max_tokens=200, name="judge_ref"), REF_LABELS)
 
 

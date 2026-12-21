@@ -122,3 +122,25 @@ def test_a_decline_that_mentions_fees_is_not_a_no_fee_answer():
     assert verdict(t3, "Charging a small fee when holders cash out is not allowed.")["label"] == "right"
     assert verdict(t3, "Redemption of e-money tokens shall not be subject to a fee.")["label"] == "right"
     assert verdict(BY_ID["T4"], "Yes, but only a reasonable fee.")["label"] == "right"
+
+
+def test_judge_ref_shows_the_other_provisions_an_answer_cites(monkeypatch):
+    from ledger import judge, llm
+    seen = {}
+    monkeypatch.setattr(llm, "chat", lambda system, user, **kw: seen.setdefault("user", user) and '{"verdict": "right", "reason": "ok"}')
+    out = judge.judge_ref(BY_ID["T1"], "q?", "a [Cap. 656 Sch. 2 s. 6(2)] [MAS 9.9]", {"HKMA GL 3.3.3": "one (1) business day"},
+                          {"HKMA GL 3.3.3": "one (1) business day", "Cap. 656 Sch. 2 s. 6(2)": "as soon as practicable", "MAS 9.9": ""})
+    assert out["verdict"] == "right"
+    assert "Other provisions the answer cites" in seen["user"] and "as soon as practicable" in seen["user"]
+    assert "(no provision with this id in the texts)" in seen["user"] and seen["user"].count("[HKMA GL 3.3.3]") == 1
+
+
+def test_a_comparison_splits_into_questions_that_name_one_regulator(monkeypatch):
+    from ledger import designs, llm
+    from ledger.designs import _strip_regulators, comparison_topic, single_question
+    assert _strip_regulators("Capital for a stablecoin issuer: Hong Kong vs Singapore?") == "Capital for a stablecoin issuer"
+    monkeypatch.setattr(llm, "chat", lambda *a, **kw: "redemption deadlines under MiCA and the HKMA")
+    topic = comparison_topic("Compare redemption deadlines under MiCA, Hong Kong's rules and MAS's framework.")
+    assert topic == "redemption deadlines"
+    sub = single_question(topic, "SG")
+    assert route_rule(sub) == ["SG"] and "redemption deadlines" in sub
