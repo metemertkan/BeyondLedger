@@ -30,6 +30,7 @@ RULES = [
     "Public data and official texts only",
     "Designs and targets fixed before results",
     "Every verdict read by hand",
+    "Evals in self-hosted Langfuse",
     "No vendor accounts",
 ]
 
@@ -101,7 +102,8 @@ EPISODES: list[dict] = [
                    "sept-2026_consultation-paper-on-proposed-amendments-to-ps-act-for-stablecoins-regulation/"
                    "annex-c_consolidated-ps-act-amendment_vfinal.pdf"),
         ],
-        "stack": ["qwen3:8b (Ollama, CPU)", "bge-m3", "Postgres + pgvector", "Postgres full-text search"],
+        "stack": ["qwen3:8b (Ollama, CPU)", "bge-m3", "Postgres + pgvector", "Postgres full-text search",
+                  "Langfuse (self-hosted): dataset, experiments, evaluators"],
         "facts": [], "found": [], "code": [],
     },
     {

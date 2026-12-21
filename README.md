@@ -27,6 +27,16 @@ Series 4, after [Beyond a PoC](https://github.com/metemertkan/BeyondRAG), [Beyon
 | 6 | Could your AI have seen the depeg coming? | Risk | Planned |
 | 7 | A regulator asks why your AI said that in March. Can you show them? | Compliance | Planned |
 
+## Evals
+
+Each episode's questions are a [Langfuse](https://langfuse.com) dataset, each design an experiment run over it, and the scorer runs as evaluators; every answer is traced (routing, retrieval, each model call with its tokens, the citation check). Langfuse runs self-hosted next to the episode, so nothing leaves the machine:
+
+```
+docker compose -f docker-compose.langfuse.yml --env-file .env up -d      # UI on :3100; secrets in .env (not committed)
+```
+
+My reading of every answer goes into Langfuse as a `reviewer` score on the same trace, next to code's label. The repo keeps its own copy of every answer and summary under `results/`.
+
 ## The site
 
 Every episode's question, designs, sources and, once it has run, its numbers and result files:

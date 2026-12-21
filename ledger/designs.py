@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 
 from ledger import llm, store
 from ledger.sources import BY_KEY, EU, HK, REGULATOR_NAMES, SG
+from ledger.tracing import observe
 
 DESIGNS = ["one_index", "filtered", "per_regulator", "cite_or_decline", "built"]
 
@@ -37,7 +38,7 @@ ROUTER = ("Which jurisdictions does this question ask about? Reply with JSON onl
 
 
 def route_model(question: str) -> list[str]:
-    raw = llm.chat(ROUTER, question, max_tokens=60)
+    raw = llm.chat(ROUTER, question, max_tokens=60, name="route")
     m = re.search(r"\{.*\}", raw, re.S)
     try:
         regs = json.loads(m.group(0)).get("regulators", []) if m else []
@@ -56,6 +57,8 @@ KEYWORDS = {
 def route_rule(question: str) -> list[str]:
     """The built design's router: the jurisdictions the question names, by keyword. The model only when none is named."""
     regs = [r for r in (EU, HK, SG) if re.search(KEYWORDS[r], question, re.I)]
+    with observe("route by keyword", "chain", input=question) as obs:
+        obs.update(output=regs or "none named: ask the model")
     return regs or route_model(question)
 
 
@@ -137,54 +140,65 @@ def check_sentence(sentence: str, context_ids: set[str], texts: dict[str, str], 
 
 # ------------------------------------------------------------------ the designs
 
+def _retrieve(name: str, fn, *args, **kw) -> list[dict]:
+    with observe(name, "retriever", input={"regulators": kw.get("regulators")}) as obs:
+        rows = fn(*args, **kw)
+        obs.update(output=[r.get("pid") or f"chunk {r['cid']} ({r['regulator']})" for r in rows])
+    return rows
+
+
 def one_index(question: str) -> Result:
-    rows = store.search_chunks(llm.embed([question])[0], k=5)
+    rows = _retrieve("search chunks", store.search_chunks, llm.embed_query(question), k=5)
     context, seen = _chunk_context(rows)
     return Result(_ask(BASE, question, context), seen)
 
 
 def filtered(question: str) -> Result:
     regs = route_model(question)
-    rows = store.search_chunks(llm.embed([question])[0], k=5, regulators=regs or None)
+    rows = _retrieve("search chunks", store.search_chunks, llm.embed_query(question), k=5, regulators=regs or None)
     context, seen = _chunk_context(rows)
     return Result(_ask(BASE, question, context), seen, {"route": regs})
 
 
 def per_regulator(question: str) -> Result:
     regs = route_model(question) or [EU, HK, SG]
-    qv = llm.embed([question])[0]
-    rows = [r for reg in regs for r in store.search_chunks(qv, k=5, regulators=[reg])]
+    qv = llm.embed_query(question)
+    rows = [r for reg in regs for r in _retrieve(f"search chunks {reg}", store.search_chunks, qv, k=5, regulators=[reg])]
     context, seen = _chunk_context(rows)
     return Result(_ask(BASE, question, context), seen, {"route": regs})
 
 
 def cite_or_decline(question: str) -> Result:
-    rows = store.search_provisions(llm.embed([question])[0], k=5)
+    rows = _retrieve("search provisions", store.search_provisions, llm.embed_query(question), k=5)
     context, seen = _prov_context(rows)
     raw = _ask(BASE + CITE, question, context)
     ids = {r["pid"] for r in rows}
     kept, dropped = [], []
-    for s in sentences(raw):
-        (kept if cited_ids(s) and all(i in ids for i in cited_ids(s)) else dropped).append(s)
+    with observe("citation check", "guardrail", input=raw) as obs:
+        for s in sentences(raw):
+            (kept if cited_ids(s) and all(i in ids for i in cited_ids(s)) else dropped).append(s)
+        obs.update(output={"kept": kept, "dropped": dropped})
     return Result(" ".join(kept) if kept else DECLINE, seen, {"raw": raw, "dropped": dropped})
 
 
 def built(question: str) -> Result:
     regs = route_rule(question)
-    qv = llm.embed([question])[0]
+    qv = llm.embed_query(question)
     parts, seen, trace = [], [], {"route": regs, "parts": []}
     for reg in regs:
         sub = question if len(regs) == 1 else f"Answer only for {REGULATOR_NAMES[reg]}: {question}"
-        rows = store.search_hybrid(sub, qv, [reg], k=5)
+        rows = _retrieve(f"hybrid search {reg}", store.search_hybrid, sub, qv, regulators=[reg], k=5)
         context, s = _prov_context(rows)
         seen += s
         raw = _ask(BASE + CITE + f" Answer only about {REGULATOR_NAMES[reg]}.", sub, context)
         texts = {r["pid"]: r["text"] for r in rows}
         reg_of = {r["pid"]: r["regulator"] for r in rows}
         kept, dropped = [], []
-        for sentence in sentences(raw):
-            ok, why = check_sentence(sentence, set(texts), texts, {reg}, reg_of)
-            (kept if ok else dropped).append(sentence if ok else f"{sentence}  <- {why}")
+        with observe(f"citation check {reg}", "guardrail", input=raw) as obs:
+            for sentence in sentences(raw):
+                ok, why = check_sentence(sentence, set(texts), texts, {reg}, reg_of)
+                (kept if ok else dropped).append(sentence if ok else f"{sentence}  <- {why}")
+            obs.update(output={"kept": kept, "dropped": dropped})
         body = " ".join(kept) if kept else f"I can't find this in {REGULATOR_NAMES[reg]}'s texts."
         parts.append(body if len(regs) == 1 else f"{REGULATOR_NAMES[reg]}: {body}")
         trace["parts"].append({"regulator": reg, "raw": raw, "dropped": dropped})
