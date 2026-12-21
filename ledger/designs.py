@@ -181,13 +181,24 @@ def cite_or_decline(question: str) -> Result:
     return Result(" ".join(kept) if kept else DECLINE, seen, {"raw": raw, "dropped": dropped})
 
 
+REWRITE = ("Rewrite the user's question so that it asks about {name} only, keeping its topic and wording where "
+           "possible, and naming {name}. Reply with the rewritten question only.")
+
+
+def single_question(question: str, reg: str) -> str:
+    """A comparison split into one question per regulator, by the model (amendment 3: a prefix such as "Answer only
+    for Hong Kong:" left the other regulators in the question, and the answers talked about them)."""
+    return llm.chat(REWRITE.format(name=REGULATOR_NAMES[reg]), question, max_tokens=80, name="rewrite").strip().strip('"')
+
+
 def built(question: str) -> Result:
     regs = route_rule(question)
-    qv = llm.embed_query(question)
     parts, seen, trace = [], [], {"route": regs, "parts": []}
     for reg in regs:
-        sub = question if len(regs) == 1 else f"Answer only for {REGULATOR_NAMES[reg]}: {question}"
-        rows = _retrieve(f"hybrid search {reg}", store.search_hybrid, sub, qv, regulators=[reg], k=5)
+        sub = question if len(regs) == 1 else single_question(question, reg)
+        # Amendment 2: vector search inside the regulator, top 8 (the hybrid's full-text half buried the deciding
+        # provisions: 11 of 26 reached on the pilot, against 18 of 26 for this).
+        rows = _retrieve(f"search provisions {reg}", store.search_provisions, llm.embed_query(sub), k=8, regulators=[reg])
         context, s = _prov_context(rows)
         seen += s
         raw = _ask(BASE + CITE + f" Answer only about {REGULATOR_NAMES[reg]}.", sub, context)
@@ -201,7 +212,7 @@ def built(question: str) -> Result:
             obs.update(output={"kept": kept, "dropped": dropped})
         body = " ".join(kept) if kept else f"I can't find this in {REGULATOR_NAMES[reg]}'s texts."
         parts.append(body if len(regs) == 1 else f"{REGULATOR_NAMES[reg]}: {body}")
-        trace["parts"].append({"regulator": reg, "raw": raw, "dropped": dropped})
+        trace["parts"].append({"regulator": reg, "question": sub, "raw": raw, "dropped": dropped})
     return Result("\n".join(parts), seen, trace)
 
 

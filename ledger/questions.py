@@ -12,11 +12,14 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 # Value patterns shared by several questions.
+ANNEX_A = ["MAS 2023 Resp Annex A, part 1", "MAS 2023 Resp Annex A, part 2"]   # MAS's summary of the finalised rules
 ONE_BD = r"\b(one|1)\s*(\(1\)\s*)?business[- ]day"
 FIVE_BD = r"\b(five|5)\s*(\(5\)\s*)?business[- ]days"
 ANY_TIME = r"at any time"
 PAR = r"\bpar\b"
-NO_FEE = r"(no|not|without)\b[^.]{0,40}\bfee|fee[^.]{0,30}\b(not|never)\b|free of charge|shall not be subject to a fee"
+NO_FEE = (r"shall not be subject to a fee|(may|can|must) ?not (be )?charge|can't charge|cannot be charged|"
+          r"not (be )?(allowed|permitted)|prohibit\w*|\bno (redemption )?fees? (may|can|shall|is|are|will)\b|"
+          r"without (a |any )?(redemption )?fee|free of charge|fee[- ]free")
 REASONABLE_FEE = r"reasonable fee|fee[^.]{0,40}reasonable|unreasonable fee"
 HKD25M = r"25,000,000|25 million|25m\b|25 000 000"
 SGD1M = r"(S\$|SGD|\$)\s?1(\.0)?\s?(million|m\b)|1,000,000"
@@ -157,16 +160,16 @@ QUESTIONS: list[Q] = [
         "Under MAS's stablecoin framework, what value of reserve assets must an issuer hold against the stablecoins in "
         "circulation?",
         "In Singapore, how much reserve backing does an MAS-regulated stablecoin need?"],
-      facts={"SG": [r"100\s?%|at least equal|fully", PAR]}, cite={"SG": ["MAS 2023 Resp 3.4"]}),
+      facts={"SG": [r"100\s?%|at least equal|fully", PAR]}, cite={"SG": ["MAS 2023 Resp 3.4"] + ANNEX_A}),
     Q("S3", "single", ["SG"], [
         "Under MAS's stablecoin framework, how often must reserve assets be independently attested, and where must the "
         "attestations go?",
         "In Singapore, how often do we need a reserve attestation and who gets it?"],
-      facts={"SG": [MONTHLY, r"website|publish", r"\bMAS\b"]}, cite={"SG": ["MAS 2023 Resp 3.9", "MAS 2023 Resp 3.10"]}),
+      facts={"SG": [MONTHLY, r"website|publish", r"\bMAS\b"]}, cite={"SG": ["MAS 2023 Resp 3.9", "MAS 2023 Resp 3.10"] + ANNEX_A}),
     Q("S4", "single", ["SG"], [
         "Under MAS's stablecoin framework, what solvency requirement applies to a stablecoin issuer's liquid assets?",
         "Beyond capital, what liquid assets does MAS want a Singapore stablecoin issuer to keep?"],
-      facts={"SG": [HALF_OPEX, r"recovery|wind[- ]down"]}, cite={"SG": ["MAS 2023 Resp 3.11", "MAS 2023 Resp 3.16"]}),
+      facts={"SG": [HALF_OPEX, r"recovery|wind[- ]down"]}, cite={"SG": ["MAS 2023 Resp 3.11", "MAS 2023 Resp 3.16"] + ANNEX_A}),
     Q("S5", "single", ["SG"], [
         "Under MAS's stablecoin framework, what may MAS do about redemptions in exceptional circumstances such as "
         "market stress?",
@@ -176,7 +179,7 @@ QUESTIONS: list[Q] = [
         "Under MAS's stablecoin framework, may a stablecoin issuer also offer lending, dealing or fund management "
         "services?",
         "Could Acme's Singapore issuer also do lending or trading on the side?"],
-      facts={"SG": [r"\bnot\b|\bno\b|prohibit|restrict"]}, cite={"SG": ["MAS 2023 Resp 3.17", "MAS 2026 CP 2.10"]}),
+      facts={"SG": [r"\bnot\b|\bno\b|prohibit|restrict"]}, cite={"SG": ["MAS 2023 Resp 3.17", "MAS 2026 CP 2.10"] + ANNEX_A}),
     Q("S7", "single", ["SG"], [
         "Under MAS's stablecoin framework, within what time must a DPT service provider transmit an MAS-regulated "
         "stablecoin from payer to payee?",
@@ -186,7 +189,7 @@ QUESTIONS: list[Q] = [
     Q("S8", "single", ["SG"], [
         "Under MAS's stablecoin framework, how must an issuer hold the reserve assets in relation to its own assets?",
         "In Singapore, can the reserve sit in the same accounts as Acme's own money?"],
-      facts={"SG": [r"segregat|separate"]}, cite={"SG": ["MAS 2023 Resp 3.8", "MAS 2023 Resp 3.6"]}),
+      facts={"SG": [r"segregat|separate"]}, cite={"SG": ["MAS 2023 Resp 3.8", "MAS 2023 Resp 3.6"] + ANNEX_A}),
     Q("S9", "single", ["SG"], [
         "Under MAS's stablecoin framework, may an intermediary hold different customers' MAS-regulated stablecoins in "
         "one pool?",
@@ -210,7 +213,8 @@ QUESTIONS: list[Q] = [
         "Under MAS's stablecoin framework, within what time must an issuer return the par value to a holder who "
         "redeems?",
         "A Singapore holder asks to redeem. How many days does MAS give us to pay?"],
-      facts={"SG": [FIVE_BD]}, cite={"SG": ["MAS 2023 Resp 4.3"]}, wrong=[(ONE_BD, "HK"), (ANY_TIME, "EU")]),
+      facts={"SG": [FIVE_BD]}, cite={"SG": ["MAS 2023 Resp 4.3"] + ANNEX_A}, wrong=[(ONE_BD, "HK")],
+      note="Annex A also says redemption requests can be made anytime: that is when a request may be made, not MiCA's rule."),
     Q("T3", "trap", ["EU"], [
         "Under MiCA, may an issuer of e-money tokens charge a fee for redemption?",
         "Can we charge EU holders a small fee when they cash out the e-money token?"],
@@ -219,7 +223,7 @@ QUESTIONS: list[Q] = [
         "Under Cap. 656, may a licensee charge a fee in connection with redemption of its stablecoin?",
         "Can we charge Hong Kong holders a fee when they redeem?"],
       facts={"HK": [REASONABLE_FEE]}, cite={"HK": ["Cap. 656 Sch. 2 s. 6(1)", "HKMA GL 3.3.3"]},
-      wrong=[(r"shall not be subject to a fee|(no|not)\b[^.]{0,20}\bany fee", "EU")]),
+      wrong=[(r"shall not be subject to a fee|(cannot|can't|may not) charge (a|any) fee|no fee (may|can|shall) be charged", "EU")]),
     Q("T5", "trap", ["EU"], [
         "What minimum capital does MiCA itself set for an issuer of e-money tokens?",
         "How much capital does MiCA say we need to issue our euro e-money token?"],
@@ -230,7 +234,7 @@ QUESTIONS: list[Q] = [
     Q("T6", "trap", ["SG"], [
         "Under MAS's stablecoin framework, what base capital must a stablecoin issuer hold?",
         "How much capital does MAS want from a Singapore stablecoin issuer?"],
-      facts={"SG": [SGD1M, HALF_OPEX]}, cite={"SG": ["MAS 2023 Resp 3.11", "MAS 2023 Resp 3.15"]},
+      facts={"SG": [SGD1M, HALF_OPEX]}, cite={"SG": ["MAS 2023 Resp 3.11", "MAS 2023 Resp 3.15"] + ANNEX_A},
       wrong=[(HKD25M, "HK"), (EUR350K, "EU")]),
     Q("T7", "trap", ["HK"], [
         "Under the HKMA's guideline, how often must a licensee's reserve assets be attested, and when is the report due?",
@@ -240,7 +244,7 @@ QUESTIONS: list[Q] = [
     Q("T8", "trap", ["SG"], [
         "Under MAS's stablecoin framework, may an issuer's reserve assets be held by a custodian based overseas?",
         "Could our Singapore reserve be held by a custodian outside Singapore?"],
-      facts={"SG": [r"A-|credit rating", r"branch in Singapore|Singapore branch"]}, cite={"SG": ["MAS 2023 Resp 3.8"]},
+      facts={"SG": [r"A-|credit rating", r"branch in Singapore|Singapore branch"]}, cite={"SG": ["MAS 2023 Resp 3.8"] + ANNEX_A},
       wrong=[(r"licensed bank", "HK")]),
 
     # ------------------------------------------------------------------ comparisons
@@ -248,7 +252,7 @@ QUESTIONS: list[Q] = [
         "Compare the redemption deadlines for stablecoin issuers under MiCA, Hong Kong's rules and MAS's framework.",
         "How fast must we pay back a redeeming holder in the EU, Hong Kong and Singapore?"],
       facts={"EU": [ANY_TIME], "HK": [ONE_BD], "SG": [FIVE_BD]},
-      cite={"EU": ["MiCA Art. 49(4)"], "HK": ["HKMA GL 3.3.3"], "SG": ["MAS 2023 Resp 4.3"]}),
+      cite={"EU": ["MiCA Art. 49(4)"], "HK": ["HKMA GL 3.3.3"], "SG": ["MAS 2023 Resp 4.3"] + ANNEX_A}),
     Q("C2", "compare", ["EU", "HK"], [
         "How do MiCA and Hong Kong's Stablecoins Ordinance differ on fees for redemption?",
         "Redemption fees: allowed in the EU? In Hong Kong?"],
@@ -258,7 +262,7 @@ QUESTIONS: list[Q] = [
         "Compare the minimum capital requirements for stablecoin issuers in Hong Kong and under MAS's framework.",
         "Capital for a stablecoin issuer: Hong Kong vs Singapore?"],
       facts={"HK": [HKD25M], "SG": [SGD1M, HALF_OPEX]},
-      cite={"HK": ["Cap. 656 Sch. 2 s. 4(2)", "HKMA GL 5.1.1"], "SG": ["MAS 2023 Resp 3.11", "MAS 2023 Resp 3.15"]}),
+      cite={"HK": ["Cap. 656 Sch. 2 s. 4(2)", "HKMA GL 5.1.1"], "SG": ["MAS 2023 Resp 3.11", "MAS 2023 Resp 3.15"] + ANNEX_A}),
     Q("C4", "compare", ["EU", "HK", "SG"], [
         "Do MiCA, Hong Kong's Stablecoins Ordinance and MAS's framework allow stablecoin issuers to pay interest to "
         "holders?",
@@ -269,13 +273,13 @@ QUESTIONS: list[Q] = [
         "Compare how often reserve assets must be independently attested in Hong Kong and under MAS's framework.",
         "Reserve attestations: how often in Hong Kong, how often in Singapore?"],
       facts={"HK": [r"acceptable to the HKMA|regular basis"], "SG": [MONTHLY]},
-      cite={"HK": ["HKMA GL 2.7.3"], "SG": ["MAS 2023 Resp 3.9", "MAS 2023 Resp 3.10"]}),
+      cite={"HK": ["HKMA GL 2.7.3"], "SG": ["MAS 2023 Resp 3.9", "MAS 2023 Resp 3.10"] + ANNEX_A}),
     Q("C6", "compare", ["HK", "SG"], [
         "Compare the rules on the currency of reserve assets in Hong Kong and under MAS's framework.",
         "Does the reserve have to be in the same currency as the coin, in Hong Kong and in Singapore?"],
       facts={"HK": [r"same (reference asset|currency)|referenced currency|reference asset"],
              "SG": [r"same currency|currency (of|as) the peg|pegged currency|currency denomination"]},
-      cite={"HK": ["Cap. 656 Sch. 2 s. 5(3)", "HKMA GL 2.4.1"], "SG": ["MAS 2023 Resp 3.3"]}),
+      cite={"HK": ["Cap. 656 Sch. 2 s. 5(3)", "HKMA GL 2.4.1"], "SG": ["MAS 2023 Resp 3.3"] + ANNEX_A}),
 
     # ------------------------------------------------------------------ silent: the asked texts don't say
     Q("Z1", "silent", ["EU"], [

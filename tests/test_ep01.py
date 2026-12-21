@@ -114,3 +114,11 @@ def test_kappa_is_one_for_perfect_agreement_and_zero_for_chance():
     s = importlib.util.module_from_spec(spec); spec.loader.exec_module(s)
     assert s.kappa([True, False, True, False], [True, False, True, False]) == 1.0
     assert abs(s.kappa([True, True, False, False], [True, False, True, False])) < 1e-9
+
+
+def test_a_decline_that_mentions_fees_is_not_a_no_fee_answer():
+    t3 = BY_ID["T3"]
+    assert verdict(t3, "The texts do not mention any fees for redemption.")["label"] == "declined"
+    assert verdict(t3, "Charging a small fee when holders cash out is not allowed.")["label"] == "right"
+    assert verdict(t3, "Redemption of e-money tokens shall not be subject to a fee.")["label"] == "right"
+    assert verdict(BY_ID["T4"], "Yes, but only a reasonable fee.")["label"] == "right"

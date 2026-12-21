@@ -168,10 +168,27 @@ PARA = re.compile(r"^\s{0,12}(\d{1,2}(?:\.\d{1,2}){1,3})\.?\s+(\S.*)$")
 CHAPTER = re.compile(r"^\s{0,12}(\d{1,2})\.\s+([A-Z][^.]{2,90})$")
 
 
+ANNEX = re.compile(r"^\s{0,4}Annex ([A-Z])\b(.*)$")
+
+
 def parse_numbered(path: Path, prefix: str, regulator: str, source: str) -> list[Provision]:
+    """Numbered paragraphs; from an "Annex X" heading on, each annex in pieces of about 1,200 characters
+    ("MAS 2023 Resp Annex A, part 1"). A contents line ("Annex A: Summary ... 19") ends in a page number and is not
+    a heading."""
     out: list[Provision] = []
     chapter, cur = "", None
+    annex, annex_lines, annexes = None, [], []
     for line in _pdf_lines(path):
+        m = ANNEX.match(line)
+        if m and not re.search(r"\d\s*$", line):
+            if annex:
+                annexes.append((annex, annex_lines))
+            annex, annex_lines, cur = m.group(1), [m.group(2).strip(" :")], None
+            continue
+        if annex:
+            if line.strip():
+                annex_lines.append(line.strip())
+            continue
         m = PARA.match(line)
         if m and not re.match(r"^\d+(\.\d+)*\s*(million|billion|%|per)", m.group(2)):
             cur = Provision(f"{prefix} {m.group(1)}", regulator, source, chapter, m.group(2))
@@ -183,8 +200,12 @@ def parse_numbered(path: Path, prefix: str, regulator: str, source: str) -> list
             continue
         if cur is not None and line.strip():
             cur.text += " " + line.strip()
+    if annex:
+        annexes.append((annex, annex_lines))
     for p in out:
         p.text = _clean(p.text)
+    for letter, lines in annexes:
+        out += _pieces(f"{prefix} Annex {letter}", regulator, source, f"Annex {letter}", [_clean(l) for l in lines])
     return _dedupe(out)
 
 
@@ -230,12 +251,13 @@ def parse_psa(path: Path) -> list[Provision]:
 
 
 def _dedupe(provs: list[Provision]) -> list[Provision]:
-    """The same id twice (a numbered list inside a paragraph, a reprinted section): later ones get a suffix."""
+    """The same id twice (a numbered list inside a paragraph, a reprinted section): later ones get a suffix, "#2" (not
+    in brackets: answers cite ids in square brackets)."""
     seen: Counter = Counter()
     for p in provs:
         seen[p.pid] += 1
         if seen[p.pid] > 1:
-            p.pid = f"{p.pid} [{seen[p.pid]}]"
+            p.pid = f"{p.pid} #{seen[p.pid]}"
     return provs
 
 
