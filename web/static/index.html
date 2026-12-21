@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond the Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/tokens.css">
+  <script>
+    (function () {
+      let t = null;
+      try { t = localStorage.getItem('br-theme'); } catch (_) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: var(--br-bg); color: var(--br-ink); font: 16px/1.55 var(--br-font-body); }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: var(--br-font-head); font-weight: 600; line-height: 1.2; margin: 0; }
+    code, .mono { font-family: var(--br-font-mono); font-size: 13px; }
+
+    .app-header { position: sticky; top: 0; z-index: 10; background: var(--br-bg); border-bottom: var(--br-hairline) solid var(--br-hair); }
+    .header-inner { max-width: 1400px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark { width: 40px; height: 40px; border: var(--br-stroke) solid var(--br-ink); border-radius: var(--br-radius); display: grid; place-items: center; font: 600 15px var(--br-font-mono); flex: none; }
+    .brand-title { font: 600 20px var(--br-font-head); }
+    .brand-sub { font-size: 13px; color: var(--br-ink-2); }
+    .nav { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+    .btn { font: 500 14px var(--br-font-body); color: var(--br-ink); background: transparent; border: var(--br-hairline) solid var(--br-hair); border-radius: var(--br-radius); padding: 6px 12px; cursor: pointer; text-decoration: none; transition: border-color var(--br-dur-emphasis) var(--br-ease); }
+    .btn:hover { border-color: var(--br-ink-2); }
+    .btn-active { border-color: var(--br-ink); background: var(--br-surface); }
+    .btn-theme { min-width: 64px; }
+
+    main { max-width: 1400px; margin: 0 auto; padding: 32px 24px 80px; }
+    .panel { background: var(--br-surface); border: var(--br-hairline) solid var(--br-hair); border-radius: var(--br-radius); padding: 24px; }
+    .muted { color: var(--br-ink-2); }
+    .eyebrow { font: 500 12px var(--br-font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--br-ink-2); }
+    section { margin-top: 48px; }
+    section > h2 { font-size: 26px; margin-bottom: 6px; }
+    section > p.lead { margin: 0 0 20px; color: var(--br-ink-2); max-width: 760px; }
+
+    /* home */
+    .hero h1 { font-size: clamp(32px, 5vw, 52px); max-width: 900px; }
+    .hero p { font-size: 19px; max-width: 760px; color: var(--br-ink-2); margin: 16px 0 0; }
+    .company { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; margin-top: 32px; }
+    .company h2 { font-size: 22px; margin-bottom: 8px; }
+    .company p { margin: 0; color: var(--br-ink-2); max-width: 760px; }
+    .rules { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+    .rules li::before { content: "—"; color: var(--br-ink-2); margin-right: 8px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 32px; }
+    .card { display: flex; flex-direction: column; gap: 10px; text-decoration: none; transition: border-color var(--br-dur-emphasis) var(--br-ease); }
+    a.card:hover { border-color: var(--br-ink-2); }
+    .card h3 { font-size: 22px; }
+    .card .answer { font-size: 15px; color: var(--br-ink-2); }
+    .card .foot { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+    .spark-row { display: flex; gap: 8px; align-items: baseline; font-size: 13px; }
+    .spark-row .v { font: 600 14px var(--br-font-mono); white-space: nowrap; }
+
+    .badge { display: inline-block; font: 500 12px var(--br-font-mono); padding: 3px 8px; border-radius: var(--br-radius); border: var(--br-hairline) solid var(--br-hair); }
+    .badge.s-done { border-color: var(--br-fix); color: var(--br-fix); background: var(--br-fix-tint); }
+    .badge.s-building { border-color: var(--br-ink); color: var(--br-ink); }
+    .badge.s-planned { border-style: dashed; color: var(--br-ink-2); }
+
+    /* episode */
+    .ep-head h1 { font-size: clamp(28px, 4vw, 44px); max-width: 980px; margin-top: 8px; }
+    .ep-head .sentence { font-size: 18px; max-width: 860px; margin: 16px 0 0; color: var(--br-ink-2); }
+    .ep-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .answer-box { margin-top: 20px; border-left: 3px solid var(--br-fix); background: var(--br-fix-tint); padding: 12px 16px; max-width: 860px; border-radius: 0 var(--br-radius) var(--br-radius) 0; font-size: 17px; }
+    .why { max-width: 860px; font-size: 17px; margin: 0; }
+    .measures { margin: 0; padding-left: 20px; max-width: 860px; }
+    .measures li { margin: 4px 0; }
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .fact .v { font: 600 28px/1.15 var(--br-font-mono); word-break: break-word; }
+    .fact .v.fail { color: var(--br-fail); }
+    .fact .v.fix { color: var(--br-fix); }
+    .fact .l { font-size: 14px; color: var(--br-ink-2); margin-top: 8px; }
+    .acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .acts > *, .facts > * { min-width: 0; }
+    .act > .eyebrow { margin-bottom: 8px; }
+    .act-designs { display: flex; flex-direction: column; gap: 12px; }
+    .design { padding: 18px; }
+    .design h3 { font-size: 19px; }
+    .design p { margin: 6px 0 10px; font-size: 14px; color: var(--br-ink-2); }
+    .design .result { font: 500 13px/1.5 var(--br-font-mono); }
+    .design .result.pending { color: var(--br-ink-2); }
+    .design .result.fail { color: var(--br-fail); }
+    .design .result.fix { color: var(--br-fix); }
+    .found { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .found li { padding: 12px 16px; border-left: 3px solid var(--br-fail); background: var(--br-surface); border-radius: 0 var(--br-radius) var(--br-radius) 0; max-width: 980px; }
+    .sources { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-width: 980px; }
+    .sources a { text-decoration-color: var(--br-hair); text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .sources a:hover { text-decoration-color: var(--br-ink); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .setup { max-width: 860px; margin: 0 0 16px; }
+
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .doc { overflow-wrap: anywhere; }
+    .doc h1, .doc h2, .doc h3 { margin: 20px 0 8px; }
+    .doc h1 { font-size: 24px; } .doc h2 { font-size: 21px; } .doc h3 { font-size: 18px; }
+    .doc > :first-child { margin-top: 0; }
+    .doc p, .doc li { max-width: 900px; }
+    .doc pre { background: var(--br-bg); border: var(--br-hairline) solid var(--br-hair); border-radius: var(--br-radius); padding: 12px; overflow-x: auto; font: 12px/1.5 var(--br-font-mono); }
+    .doc code { background: var(--br-bg); padding: 1px 4px; border-radius: 2px; }
+    .doc pre code { background: none; padding: 0; }
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: var(--br-hairline) solid var(--br-hair); vertical-align: top; }
+    th { font-weight: 600; color: var(--br-ink-2); font-size: 13px; }
+    .doc-scroll { max-height: 720px; overflow-y: auto; }
+    details > summary { cursor: pointer; font: 600 15px var(--br-font-body); }
+    details[open] > summary { margin-bottom: 16px; }
+    .empty { color: var(--br-ink-2); padding: 24px; text-align: center; }
+    .note { border: var(--br-hairline) dashed var(--br-hair); border-radius: var(--br-radius); padding: 16px 20px; color: var(--br-ink-2); max-width: 980px; }
+    footer { max-width: 1400px; margin: 0 auto; padding: 24px; color: var(--br-ink-2); font-size: 13px; border-top: var(--br-hairline) solid var(--br-hair); }
+
+    @media (max-width: 1100px) { .facts { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 980px) { .acts, .company { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) {
+      main { padding: 20px 16px 60px; }
+      .header-inner { padding: 12px 16px; flex-wrap: wrap; }
+      .brand-sub { display: none; }
+      .panel { padding: 16px; }
+      .facts { grid-template-columns: 1fr; }
+      .fact .v { font-size: 24px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="#/">
+        <span class="brand-mark">BL</span>
+        <span><span class="brand-title">Beyond the Ledger</span><br><span class="brand-sub">AI in a stablecoin company's daily work, measured</span></span>
+      </a>
+      <nav class="nav" id="nav"></nav>
+      <button type="button" id="themeToggleBtn" class="btn btn-theme" onclick="toggleTheme()" aria-label="Toggle theme">Dark</button>
+    </div>
+  </header>
+  <main id="app"><div class="empty">Loading…</div></main>
+  <footer>Every number on this site comes from a recorded run on one machine (local models, databases in Docker) and is in the repository's results/ folder. Episodes that haven't run show their question and designs only.</footer>
+
+<script>
+const $app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api = async path => { const r = await fetch(path); if (!r.ok) throw new Error((await r.text()) || r.status); return r.json(); };
+let SERIES = null;
+
+function setTheme(t) {
+  if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+  document.getElementById('themeToggleBtn').textContent = t === 'dark' ? 'Light' : 'Dark';
+  try { localStorage.setItem('br-theme', t); } catch (_) {}
+}
+function toggleTheme() { setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
+document.getElementById('themeToggleBtn').textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark';
+
+const status = s => `<span class="badge s-${esc(s)}">${esc(SERIES.statuses[s] || s)}</span>`;
+const tone = t => t === 'fail' ? 'color:var(--br-fail)' : t === 'fix' ? 'color:var(--br-fix)' : '';
+
+function nav(active) {
+  document.getElementById('nav').innerHTML = SERIES.episodes.map(e =>
+    `<a class="btn ${active === e.n ? 'btn-active' : ''}" href="#/ep/${e.n}">Ep ${e.n}</a>`).join('');
+}
+
+// ---------------------------------------------------------------- home
+function home() {
+  nav(null);
+  document.title = 'Beyond the Ledger';
+  const c = SERIES.company;
+  $app.innerHTML = `
+    <div class="hero">
+      <div class="eyebrow">Series 4 · after Beyond a PoC, Beyond Agents and Beyond Data</div>
+      <h1 style="margin-top:10px">A stablecoin company runs on AI. Where does it break?</h1>
+      <p>Compliance questions across three regulators, money-laundering alerts, reserve checks, smart contract audits, agents that pay, and depegs. Each episode builds one job the way demos do, tries the options, then builds what I'd ship, all locally, against targets fixed before the results.</p>
+    </div>
+    <div class="company">
+      <div class="panel"><div class="eyebrow">The company</div><h2 style="margin-top:8px">${esc(c.name)}</h2><p>${esc(c.blurb)}</p></div>
+      <div class="panel"><div class="eyebrow">The rules</div><ul class="rules">${SERIES.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>
+    </div>
+    <div class="cards">${SERIES.episodes.map(card).join('')}</div>`;
+}
+function card(e) {
+  const spark = e.facts.length
+    ? e.facts.slice(0, 2).map(f => `<div class="spark-row"><span class="v" style="${tone(f.tone)}">${esc(f.value)}</span><span class="muted">${esc(f.label)}</span></div>`).join('')
+    : '';
+  return `<a class="panel card" href="#/ep/${e.n}">
+    <div class="eyebrow">Episode ${e.n} · ${esc(e.team)}</div>
+    <h3>${esc(e.question)}</h3>
+    <div class="answer">${esc(e.title)}</div>
+    ${spark ? `<div>${spark}</div>` : ''}
+    <div class="foot">${status(e.status)}<span class="muted mono">${esc(e.scale)}</span></div>
+  </a>`;
+}
+
+// ---------------------------------------------------------------- episode page
+async function episode(n) {
+  nav(n);
+  $app.innerHTML = '<div class="empty">Loading…</div>';
+  const ep = await api(`/api/episodes/${n}`);
+  document.title = `Beyond the Ledger · Episode ${n}`;
+  const ran = ep.status === 'done';
+  const acts = [1, 2, 3].map(a => `
+    <div class="act"><div class="eyebrow">Act ${a} · ${esc(ep.acts[a])}</div><div class="act-designs">
+      ${ep.designs.filter(d => d.act === a).map(d => `
+        <div class="panel design"><h3>${esc(d.name)}</h3><p>${esc(d.blurb)}</p>
+          <div class="result ${d.result ? esc(d.tone) : 'pending'}">${d.result ? esc(d.result) : 'Not run yet'}</div></div>`).join('')}
+    </div></div>`).join('');
+  const facts = ep.facts.length ? `
+    <section><h2>Key numbers</h2>
+      <div class="facts">${ep.facts.map(f => `<div class="panel fact"><div class="v ${esc(f.tone)}">${esc(f.value)}</div><div class="l">${esc(f.label)}</div></div>`).join('')}</div></section>` : '';
+  const found = ep.found.length ? `
+    <section><h2>What went wrong along the way</h2><p class="lead">The surprises, my own bugs, and the fixes recorded as amendments.</p>
+      <ul class="found">${ep.found.map(f => `<li>${esc(f)}</li>`).join('')}</ul></section>` : '';
+  const sources = ep.sources.length ? `
+    <section><h2>Sources</h2><p class="lead">The official texts and public data the episode is built on.</p>
+      <ul class="sources">${ep.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></section>` : '';
+  const code = ep.code.length ? `<div class="chips" style="margin-top:12px">${ep.code.map((c, i) => `<a class="btn mono" href="${esc(ep.code_links[i])}" target="_blank" rel="noopener">${esc(c)}</a>`).join('')}</div>` : '';
+  const results = ep.files.length ? `
+    <section><h2>Result tables</h2><p class="lead">The episode's result files as the scripts wrote them.</p>
+      <div class="tabs" id="fileTabs">${ep.files.map((f, i) => `<button class="btn ${i ? '' : 'btn-active'}" data-file="${esc(f)}">${esc(f)}</button>`).join('')}</div>
+      <div class="panel doc doc-scroll" id="fileView"><div class="empty">Loading…</div></div></section>` : '';
+  const writeup = ep.has_writeup ? `
+    <section><details class="panel" id="writeup"><summary>The write-up (README)</summary><div class="doc" id="writeupBody"><div class="empty">Loading…</div></div></details></section>` : '';
+
+  $app.innerHTML = `
+    <div class="ep-head">
+      <div class="ep-meta"><span class="eyebrow">Episode ${ep.n} · ${esc(ep.team)} · ${esc(ep.scale)}</span>${status(ep.status)}</div>
+      <h1>${esc(ep.question)}</h1>
+      <p class="sentence">${esc(ep.title)}</p>
+      ${ep.answer ? `<div class="answer-box">${esc(ep.answer)}</div>` : ''}
+    </div>
+    ${ran ? '' : `<section><div class="note">This episode hasn't run yet. The question, the designs and what gets measured are fixed before any results; numbers appear here only once they are recorded.</div></section>`}
+    <section><h2>Why it matters</h2><p class="why">${esc(ep.why)}</p></section>
+    ${facts}
+    <section><h2>The setup</h2><p class="setup">${esc(ep.setup)}</p>
+      <div class="eyebrow" style="margin:16px 0 8px">What gets measured</div>
+      <ul class="measures">${ep.measures.map(m => `<li>${esc(m)}</li>`).join('')}</ul></section>
+    <section><h2>The designs</h2><p class="lead">Same texts, same questions, same machine.${ran ? ' What each design scored.' : ''}</p><div class="acts">${acts}</div></section>
+    ${found}
+    ${sources}
+    <section><h2>Stack${ep.code.length ? ' and code' : ''}</h2>
+      <div class="chips">${ep.stack.map(s => `<span class="badge">${esc(s)}</span>`).join('')}</div>${code}</section>
+    ${results}
+    ${writeup}`;
+
+  const tabs = document.getElementById('fileTabs');
+  if (tabs) { tabs.onclick = ev => { const b = ev.target.closest('[data-file]'); if (b) showFile(n, b.dataset.file); }; showFile(n, ep.files[0]); }
+  const w = document.getElementById('writeup');
+  if (w) w.addEventListener('toggle', async ev => {
+    if (!ev.target.open || ev.target.dataset.loaded) return;
+    ev.target.dataset.loaded = '1';
+    const body = document.getElementById('writeupBody');
+    body.innerHTML = (await api(`/api/episodes/${n}/writeup`)).html;
+    body.onclick = linkToResult(n);
+  });
+}
+
+function linkToResult(n) {
+  return ev => {
+    const a = ev.target.closest('a[data-result]');
+    if (!a || !document.getElementById('fileView')) return;
+    ev.preventDefault();
+    showFile(n, a.dataset.result);
+    document.getElementById('fileView').scrollIntoView({behavior: 'smooth', block: 'start'});
+  };
+}
+
+async function showFile(n, path) {
+  document.querySelectorAll('#fileTabs [data-file]').forEach(b => b.classList.toggle('btn-active', b.dataset.file === path));
+  const view = document.getElementById('fileView');
+  view.innerHTML = '<div class="empty">Loading…</div>';
+  try {
+    const f = await api(`/api/episodes/${n}/file?path=${encodeURIComponent(path)}`);
+    view.innerHTML = f.html;
+    view.scrollTop = 0;
+    view.onclick = linkToResult(n);
+  } catch (e) { view.innerHTML = `<div class="empty">Could not open ${esc(path)}.</div>`; }
+}
+
+// ---------------------------------------------------------------- routing
+async function route() {
+  try {
+    if (!SERIES) SERIES = await api('/api/series');
+    const m = location.hash.match(/^#\/ep\/(\d+)/);
+    if (m) await episode(Number(m[1])); else home();
+    scrollTo(0, 0);
+  } catch (e) {
+    $app.innerHTML = `<div class="empty">Could not load: ${esc(e.message)}</div>`;
+  }
+}
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>

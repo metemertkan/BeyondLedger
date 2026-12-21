@@ -1,0 +1,19 @@
+# The BeyondLedger site: the series, the company and every episode's question, designs, sources and results.
+#   docker compose -f docker-compose.web.yml up -d --build      # http://localhost:8096
+# Its own compose project, so it never touches an episode's databases or volumes.
+name: beyondledger-web
+services:
+  beyondledger-web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    container_name: beyondledger-web
+    ports:
+      - "${BEYONDLEDGER_PORT:-8096}:8096"
+    environment:
+      RESULTS_DIR: /app/results
+      README_PATH: /app/README.md
+    volumes:
+      - ./results:/app/results:ro
+      - ./README.md:/app/README.md:ro
+    restart: unless-stopped
