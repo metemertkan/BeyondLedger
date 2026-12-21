@@ -38,7 +38,7 @@ uv run --group web --group dev pytest                       # the site's tests
 
 ## Episode 1 — Same question, three regulators
 
-Status: **building.** Acme Digital's compliance team asks the same kinds of questions of three laws: the EU's MiCA (Regulation (EU) 2023/1114), Hong Kong's Stablecoins Ordinance (Cap. 656) with the HKMA's supervision guideline, and Singapore's MAS stablecoin framework with the Payment Services Act 2019. Reserves, redemption, capital, who may issue and who may hold: the words are the same, the rules are not.
+Status: **building.** Acme Digital's compliance team asks the same kinds of questions of three laws: the EU's MiCA (Regulation (EU) 2023/1114), Hong Kong's Stablecoins Ordinance (Cap. 656) with the HKMA's supervision guideline, and Singapore's MAS stablecoin framework (the 2023 policy paper, the September 2026 consultation and the proposed amendments to the Payment Services Act). Reserves, redemption, capital, who may issue and who may hold: the words are the same, the rules are not.
 
 The episode measures how often an assistant gives one regulator's rule as another's, with a real citation, and what stops it. Every answer is scored against the provision that decides it.
 
@@ -55,4 +55,6 @@ Sources (fetched by the episode's scripts, with the version recorded):
 - MiCA: [EU Publications Office, CELEX 32023R1114](https://publications.europa.eu/resource/celex/32023R1114).
 - Cap. 656 and its subsidiary legislation (656A): Hong Kong e-Legislation, [bulk XML on data.gov.hk](https://data.gov.hk/en-data/dataset/hk-doj-hkel-legislation-current) (version of 10 September 2026).
 - HKMA: [Guideline on Supervision of Licensed Stablecoin Issuers](https://www.hkma.gov.hk/media/eng/doc/key-functions/ifc/stablecoin-issuers/Guideline_on_supervision_of_licensed_stablecoin_issuers_eng.pdf).
-- MAS: [Response to Consultation on Stablecoins Regulation, 15 August 2023](https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/pd/2023/response-to-consultation-on-stablecoins-regulation_15aug2023.pdf), and the [Payment Services Act 2019](https://sso.agc.gov.sg/Act/PSA2019).
+- MAS: [Response to Consultation on Stablecoins Regulation, 15 August 2023](https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/pd/2023/response-to-consultation-on-stablecoins-regulation_15aug2023.pdf) (the framework and its numbers), the [September 2026 consultation on amending the Payment Services Act](https://www.mas.gov.sg/publications/consultations/2026/consultation-on-proposed-amendments-to-the-payment-services-act-for-stablecoin-regulation), and its Annex C, the Act with the proposed amendments. The amendments were not law when the texts were fetched (December 2026); answers say which text they come from.
+
+`scripts/ep01_fetch.py` downloads them into `data/ep01/raw/` (not committed) and records each file's address, size and SHA-256 in [`config/ep01_sources.json`](config/ep01_sources.json).

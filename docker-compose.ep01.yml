@@ -1,0 +1,33 @@
+# Episode 1: Postgres + pgvector for the provisions, Ollama for qwen3:8b and bge-m3. Its own compose project, so it
+# never touches another episode's or series' containers or volumes.
+#   docker compose -f docker-compose.ep01.yml up -d
+name: beyondledger-ep01
+services:
+  bl1-pg:
+    image: pgvector/pgvector:0.8.0-pg16
+    container_name: bl1-pg
+    environment:
+      POSTGRES_USER: ledger
+      POSTGRES_PASSWORD: ledger
+      POSTGRES_DB: ledger
+    ports:
+      - "127.0.0.1:5451:5432"
+    volumes:
+      - bl1_pg:/var/lib/postgresql/data
+    restart: unless-stopped
+  bl1-ollama:
+    image: ollama/ollama:0.40.11
+    container_name: bl1-ollama
+    environment:
+      OLLAMA_NUM_PARALLEL: "4"
+      OLLAMA_CONTEXT_LENGTH: "16384"
+      OLLAMA_MAX_LOADED_MODELS: "2"
+      OLLAMA_KEEP_ALIVE: "24h"
+    ports:
+      - "127.0.0.1:11441:11434"
+    volumes:
+      - bl1_models:/root/.ollama
+    restart: unless-stopped
+volumes:
+  bl1_pg:
+  bl1_models:

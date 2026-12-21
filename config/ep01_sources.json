@@ -1,0 +1,74 @@
+[
+  {
+    "key": "mica",
+    "regulator": "EU",
+    "title": "MiCA, Regulation (EU) 2023/1114 on markets in crypto-assets",
+    "kind": "law",
+    "url": "https://publications.europa.eu/resource/celex/32023R1114",
+    "member": "",
+    "file": "mica.xhtml",
+    "bytes": 1681465,
+    "sha256": "c694819af2efbd715735cacf4bb65eade4685f88b30787197658122ff04c26fb",
+    "fetched_at": "2026-12-21T07:33:57+00:00"
+  },
+  {
+    "key": "cap656",
+    "regulator": "HK",
+    "title": "Stablecoins Ordinance (Cap. 656), version of 10 September 2026",
+    "kind": "law",
+    "url": "https://resource.data.one.gov.hk/doj/data/hkel_c_leg_cap_601_cap_end_en.zip",
+    "member": "cap_656_en_c\\cap_656_20260910000000_en_c.xml",
+    "file": "cap656.xml",
+    "bytes": 675362,
+    "sha256": "d31629f86cf475d5a835646dd7dfe0f75e6ae2f4eaffe171ebe9ecb593f9dd4f",
+    "fetched_at": "2026-12-21T07:34:37+00:00"
+  },
+  {
+    "key": "hkma_gl",
+    "regulator": "HK",
+    "title": "HKMA Guideline on Supervision of Licensed Stablecoin Issuers",
+    "kind": "guideline",
+    "url": "https://www.hkma.gov.hk/media/eng/doc/key-functions/ifc/stablecoin-issuers/Guideline_on_supervision_of_licensed_stablecoin_issuers_eng.pdf",
+    "member": "",
+    "file": "hkma_guideline.pdf",
+    "bytes": 1153969,
+    "sha256": "80bacdec11851889f83ca675158d20c053eba5533e5e9065ebb607eb776d60f4",
+    "fetched_at": "2026-12-21T07:34:39+00:00"
+  },
+  {
+    "key": "mas2023",
+    "regulator": "SG",
+    "title": "MAS Response to Consultation on Stablecoins Regulation (15 August 2023)",
+    "kind": "policy",
+    "url": "https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/pd/2023/response-to-consultation-on-stablecoins-regulation_15aug2023.pdf",
+    "member": "",
+    "file": "mas_2023_response.pdf",
+    "bytes": 422205,
+    "sha256": "58f45cd2ef3de201495e0f1f0f98b7e11ec5dfe4198ef8f9eed88a6c6d931d08",
+    "fetched_at": "2026-12-21T07:34:40+00:00"
+  },
+  {
+    "key": "mas2026",
+    "regulator": "SG",
+    "title": "MAS Consultation on Proposed Amendments to the PS Act for Stablecoins Regulation (September 2026)",
+    "kind": "proposal",
+    "url": "https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/pd/2026/sept-2026_consultation-paper-on-proposed-amendments-to-ps-act-for-stablecoins-regulation/consultation-paper-on-proposed-amendments-to-ps-act-for-stablecoins-regulation_vfinal.pdf",
+    "member": "",
+    "file": "mas_2026_consultation.pdf",
+    "bytes": 765204,
+    "sha256": "8dbe9b625a0705634fc3a23c68c39983a4d670653892e7c2b296da02062d0922",
+    "fetched_at": "2026-12-21T07:34:41+00:00"
+  },
+  {
+    "key": "psa_proposed",
+    "regulator": "SG",
+    "title": "Payment Services Act 2019 with the proposed stablecoin amendments (MAS, Annex C, September 2026)",
+    "kind": "proposal",
+    "url": "https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/pd/2026/sept-2026_consultation-paper-on-proposed-amendments-to-ps-act-for-stablecoins-regulation/annex-c_consolidated-ps-act-amendment_vfinal.pdf",
+    "member": "",
+    "file": "psa_proposed_annex_c.pdf",
+    "bytes": 704886,
+    "sha256": "5860b56334de5e9b99a6aa407a7819492ee2a612eda59b5bed49650df5c49b4b",
+    "fetched_at": "2026-12-21T07:34:41+00:00"
+  }
+]

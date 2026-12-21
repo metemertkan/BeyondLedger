@@ -62,8 +62,8 @@ EPISODES: list[dict] = [
                "well-written answer from the wrong law, with a real citation.",
         "setup": "Acme Digital's compliance team asks questions about the EU's MiCA regulation, Hong Kong's "
                  "Stablecoins Ordinance (Cap. 656) with the HKMA's guideline, and Singapore's MAS stablecoin "
-                 "framework with the Payment Services Act. Each question is scored against the provision that "
-                 "decides it.",
+                 "framework: its 2023 policy paper, its September 2026 consultation and the Payment Services Act "
+                 "as MAS proposes to amend it. Each question is scored against the provision that decides it.",
         "measures": [
             "Right, with a citation that says what the answer claims",
             "Another regulator's rule given as this one's (the silent failure)",
@@ -93,7 +93,13 @@ EPISODES: list[dict] = [
             source("MAS: Response to Consultation on Stablecoins Regulation (15 Aug 2023)",
                    "https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/pd/2023/"
                    "response-to-consultation-on-stablecoins-regulation_15aug2023.pdf"),
-            source("Singapore Payment Services Act 2019", "https://sso.agc.gov.sg/Act/PSA2019"),
+            source("MAS: Consultation on Proposed Amendments to the PS Act for Stablecoins Regulation (Sep 2026)",
+                   "https://www.mas.gov.sg/publications/consultations/2026/"
+                   "consultation-on-proposed-amendments-to-the-payment-services-act-for-stablecoin-regulation"),
+            source("MAS: the Payment Services Act 2019 with the proposed amendments (Annex C, Sep 2026)",
+                   "https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/pd/2026/"
+                   "sept-2026_consultation-paper-on-proposed-amendments-to-ps-act-for-stablecoins-regulation/"
+                   "annex-c_consolidated-ps-act-amendment_vfinal.pdf"),
         ],
         "stack": ["qwen3:8b (Ollama, CPU)", "bge-m3", "Postgres + pgvector", "Postgres full-text search"],
         "facts": [], "found": [], "code": [],
