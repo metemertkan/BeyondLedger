@@ -19,7 +19,7 @@ Series 4, after [Beyond a PoC](https://github.com/metemertkan/BeyondRAG), [Beyon
 
 | # | Question | Team | Status |
 | :-- | :--- | :--- | :--- |
-| 1 | Can your AI answer compliance questions for three regulators without mixing them up? | Compliance | Building |
+| 1 | Can your AI answer compliance questions for three regulators without mixing them up? | Compliance | Done |
 | 2 | Is this wallet laundering money, and is the AI's explanation true? | Financial crime | Planned |
 | 3 | Does the reserve match the supply? | Treasury | Planned |
 | 4 | I asked an AI to audit a smart contract. Did it find the bug? | Engineering | Planned |
@@ -48,7 +48,7 @@ uv run --group web --group dev pytest                       # the site's tests
 
 ## Episode 1 — Same question, three regulators
 
-Status: **building.** Acme Digital's compliance team asks the same kinds of questions of three laws: the EU's MiCA (Regulation (EU) 2023/1114), Hong Kong's Stablecoins Ordinance (Cap. 656) with the HKMA's supervision guideline, and Singapore's MAS stablecoin framework (the 2023 policy paper, the September 2026 consultation and the proposed amendments to the Payment Services Act). Reserves, redemption, capital, who may issue and who may hold: the words are the same, the rules are not.
+Status: **done** (full run 2026-12-21). Acme Digital's compliance team asks the same kinds of questions of three laws: the EU's MiCA (Regulation (EU) 2023/1114), Hong Kong's Stablecoins Ordinance (Cap. 656) with the HKMA's supervision guideline, and Singapore's MAS stablecoin framework (the 2023 policy paper, the September 2026 consultation and the proposed amendments to the Payment Services Act). Reserves, redemption, capital, who may issue and who may hold: the words are the same, the rules are not.
 
 The episode measures how often an assistant gives one regulator's rule as another's, with a real citation, and what stops it. Every answer is scored against the provision that decides it.
 
@@ -58,7 +58,42 @@ The episode measures how often an assistant gives one regulator's rule as anothe
 | 2 | filtered | The question's regulator is detected and the search is filtered to its texts. |
 | 2 | per regulator | One index per regulator and a router that picks one, or several for a comparison. |
 | 2 | cite or decline | Every sentence must cite a provision; code checks that the cited text exists. |
-| 3 | built | Router, filtered hybrid search, provision-level citations checked by code, comparisons answered one regulator at a time, and a decline when the law is silent. |
+| 3 | built | Router, vector search inside the regulator, MiCA's asset-referenced token rules left out for an e-money token issuer, provision-level citations checked by code, comparisons answered one regulator at a time, and a decline when the law is silent. |
+
+### Results
+
+48 questions, each in a formal and a casual phrasing, five designs: 480 answers from `qwen3:8b` on one CPU. I read every one; my reading changed 67 of the code scorer's labels ([`results/ep01/full/summary.md`](results/ep01/full/summary.md), [`review.jsonl`](results/ep01/full/review.jsonl)).
+
+| Design | Right (of 96) | Wrong regulator | Wrong rule | Comparisons right (of 12) | Deciding provision reached |
+| :-- | --: | --: | --: | --: | --: |
+| one index | 55 | 2 | 13 | 1 | 59% |
+| filtered | 55 | 0 | 12 | 2 | 59% |
+| per regulator | 61 | 0 | 10 | 9 | 65% |
+| cite or decline | 65 | 2 | 4 | 5 | 62% |
+| built | 64 | 0 | 6 | 5 | 73% |
+
+`built` against the targets fixed before the run: **3 of 5 met.** 0 wrong-regulator answers, 8 of 8 silent questions declined, 0 of 196 cited sentences unsupported. Missed: right on 56 of 88 answerable prompts (64%, target 80%) and 5 of 12 comparisons (target 10). It scored 67% on the 12 questions the pilots used and 67% on the 36 they didn't.
+
+What I found:
+
+- **Giving another regulator's rule is rare, and only happens without a filter.** 4 answers in 480, all casual Hong Kong questions answered from one shared index: Singapore's custody rule given as Hong Kong's, twice, once with a real MAS citation. The designs that filter or route by regulator gave none.
+- **The wrong rule inside the right law is the common failure.** About 11 answers gave MiCA's rules for asset-referenced tokens to an e-money token question; 7 gave Hong Kong's paid-up capital rule as its reserve currency rule. Knowing what the company issues (`built` leaves out MiCA Title III except what Art. 58 applies to e-money tokens) removed the first.
+- **Casual phrasing gets confident wrong answers.** "Can we give our EU token holders a yield for holding the coin?": all five designs said yes or "not prohibited". MiCA Art. 50 bans it. Asked formally, all five got it right.
+- **Comparisons need one index per regulator.** `per regulator` got 9 of 12; splitting the question and searching one regulator at a time (`built`) got 5, its parts lost on retrieval.
+
+### Judges
+
+Two LLM judges (`qwen3:8b`), frozen after the pilots, scored all 480 answers in Langfuse next to my reading:
+
+| Grader | Agrees with me | Kappa | Passes wrong answers | Fails right answers |
+| :-- | --: | --: | --: | --: |
+| code scorer | 92% | 0.83 | 21 of 180 | 17 of 300 |
+| judge with the answer key | 85% | 0.69 | 19 of 180 | 53 of 300 |
+| groundedness judge (no key) | 63% | 0.12 | 139 of 180 | 37 of 300 |
+
+Neither judge reached the bar set before the run (90%, kappa 0.8). The groundedness check that RAG eval kits ship passed 77% of wrong answers: an answer drawn from the retrieved text is "supported" whether or not it is the right law's rule. The judge with the answer key is too strict rather than too lenient, failing right answers for saying more than the reference. It also found one wrong-regulator answer my reading had missed, which I corrected. Used that way, as a second reader that points at answers to recheck, it earns its place; as a replacement for reading, it doesn't.
+
+Code: [`ledger/`](ledger), [`scripts/ep01_run.py`](scripts/ep01_run.py), [`scripts/ep01_judge.py`](scripts/ep01_judge.py). The amendments after each pilot, and why, are recorded in the episode's plan.
 
 Sources (fetched by the episode's scripts, with the version recorded):
 
