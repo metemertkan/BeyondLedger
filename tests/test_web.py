@@ -36,7 +36,7 @@ def test_an_episode_that_has_not_run_shows_no_numbers():
 
 def test_episode_one_lists_its_official_sources_and_its_writeup():
     page = client.get("/api/episodes/1").json()
-    assert len(page["sources"]) == 5 and all(s["url"].startswith("https://") for s in page["sources"])
+    assert len(page["sources"]) == 6 and all(s["url"].startswith("https://") for s in page["sources"])
     assert page["has_writeup"]
     assert "MiCA" in client.get("/api/episodes/1/writeup").json()["html"]
 

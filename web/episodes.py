@@ -30,6 +30,7 @@ RULES = [
     "Public data and official texts only",
     "Designs and targets fixed before results",
     "Every verdict read by hand",
+    "Evals in self-hosted Langfuse",
     "No vendor accounts",
 ]
 
@@ -51,7 +52,7 @@ def source(label: str, url: str) -> dict:
 EPISODES: list[dict] = [
     {
         "n": 1,
-        "status": "building",
+        "status": "done",
         "question": "Can your AI answer compliance questions for three regulators without mixing them up?",
         "title": "Same question, three regulators",
         "team": "Compliance",
@@ -62,25 +63,32 @@ EPISODES: list[dict] = [
                "well-written answer from the wrong law, with a real citation.",
         "setup": "Acme Digital's compliance team asks questions about the EU's MiCA regulation, Hong Kong's "
                  "Stablecoins Ordinance (Cap. 656) with the HKMA's guideline, and Singapore's MAS stablecoin "
-                 "framework with the Payment Services Act. Each question is scored against the provision that "
-                 "decides it.",
+                 "framework: its 2023 policy paper, its September 2026 consultation and the Payment Services Act "
+                 "as MAS proposes to amend it. Each question is scored against the provision that decides it.",
+        "answer": "Rarely, if it searches one regulator at a time: 4 of 480 answers gave another regulator's rule, "
+                  "all from a single shared index. The common failure is the wrong rule inside the right law, and "
+                  "neither LLM judge was good enough to replace reading the answers.",
         "measures": [
             "Right, with a citation that says what the answer claims",
             "Another regulator's rule given as this one's (the silent failure)",
             "Right law, wrong rule",
             "Declined, where the law is silent and where it isn't",
             "Citations whose text doesn't contain what the answer claims",
+            "How far two LLM judges agree with my reading: one given the answer key, one checking groundedness only",
         ],
         "designs": [
-            design(1, "one index", "All three texts in one vector index; the five nearest chunks go to the model."),
-            design(2, "filtered", "The question's regulator is detected and the search is filtered to its texts."),
+            design(1, "one index", "All three texts in one vector index; the five nearest chunks go to the model.",
+                   "55 / 96 right · 2 wrong regulator", "fail"),
+            design(2, "filtered", "The question's regulator is detected and the search is filtered to its texts.",
+                   "55 / 96 right · 0 wrong regulator"),
             design(2, "per regulator", "One index per regulator and a router that picks one, or several for a "
-                                       "comparison."),
+                                       "comparison.", "61 / 96 right · 9 / 12 comparisons"),
             design(2, "cite or decline", "Every sentence must cite a provision; code checks that the cited text "
-                                         "exists."),
-            design(3, "built", "Router, filtered hybrid search, provision-level citations checked by code, "
+                                         "exists.", "65 / 96 right · 2 wrong regulator", "fail"),
+            design(3, "built", "Router, vector search inside the regulator, MiCA's asset-referenced token rules "
+                               "left out for an e-money token issuer, provision-level citations checked by code, "
                                "comparisons answered one regulator at a time, and a decline when the law is "
-                               "silent."),
+                               "silent.", "64 / 96 right · 0 wrong regulator · 3 of 5 targets", "fix"),
         ],
         "sources": [
             source("MiCA, Regulation (EU) 2023/1114 (EU Publications Office)",
@@ -93,10 +101,38 @@ EPISODES: list[dict] = [
             source("MAS: Response to Consultation on Stablecoins Regulation (15 Aug 2023)",
                    "https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/pd/2023/"
                    "response-to-consultation-on-stablecoins-regulation_15aug2023.pdf"),
-            source("Singapore Payment Services Act 2019", "https://sso.agc.gov.sg/Act/PSA2019"),
+            source("MAS: Consultation on Proposed Amendments to the PS Act for Stablecoins Regulation (Sep 2026)",
+                   "https://www.mas.gov.sg/publications/consultations/2026/"
+                   "consultation-on-proposed-amendments-to-the-payment-services-act-for-stablecoin-regulation"),
+            source("MAS: the Payment Services Act 2019 with the proposed amendments (Annex C, Sep 2026)",
+                   "https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/pd/2026/"
+                   "sept-2026_consultation-paper-on-proposed-amendments-to-ps-act-for-stablecoins-regulation/"
+                   "annex-c_consolidated-ps-act-amendment_vfinal.pdf"),
         ],
-        "stack": ["qwen3:8b (Ollama, CPU)", "bge-m3", "Postgres + pgvector", "Postgres full-text search"],
-        "facts": [], "found": [], "code": [],
+        "stack": ["qwen3:8b (Ollama, CPU)", "bge-m3", "Postgres + pgvector",
+                  "Langfuse (self-hosted): dataset, experiments, evaluators", "LLM-as-judge, calibrated"],
+        "facts": [
+            fact("4 of 480", "answers gave another regulator's rule as the asked one's, all from one shared index", "fail"),
+            fact("0 of 96", "for the built design, with 0 of 196 cited sentences unsupported", "fix"),
+            fact("5 of 5", "designs said an EU yield is allowed when asked casually; MiCA Art. 50 bans it", "fail"),
+            fact("77%", "of wrong answers passed the groundedness judge RAG eval kits ship", "fail"),
+        ],
+        "found": [
+            "The wrong rule inside the right law beat the wrong country: about 11 answers gave MiCA's "
+            "asset-referenced token rules to an e-money token question, 7 gave Hong Kong's paid-up capital rule as "
+            "its reserve currency rule. Telling the search what the company issues removed the first.",
+            "Singapore's custody rule was given as Hong Kong's twice, once with a real MAS citation. Both were "
+            "casual questions over one shared index.",
+            "Comparisons need one index per regulator: per regulator got 9 of 12; built's split got 5, its parts "
+            "lost on retrieval (an EU \"deadline\" search doesn't find \"at any time\").",
+            "built missed 2 of its 5 targets: 64% right on answerable prompts (target 80%), 5 of 12 comparisons "
+            "(target 10). It scored 67% on the pilot's questions and 67% on the 36 unseen ones.",
+            "The judge with the answer key agreed with me on 85% (kappa 0.69), failing right answers for saying "
+            "more than the reference. It also found a wrong-regulator answer I had missed.",
+            "The code scorer, then a hand reading, was the best grader: 92%, kappa 0.83. Its misses sit in "
+            "comparisons and declines, where reading is cheap to aim.",
+        ],
+        "code": ["ledger/", "scripts/ep01_run.py", "scripts/ep01_judge.py"],
     },
     {
         "n": 2,

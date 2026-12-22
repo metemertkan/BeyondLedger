@@ -1,0 +1,19 @@
+{"design": "per_regulator", "qid": "C1", "phrasing": 0, "label": "wrong_regulator", "note": "Says MiCA requires redemption 'as soon as practicable' (Hong Kong's Cap. 656 wording) and that MAS 'also mandates redemption within one business day' (Hong Kong's rule given as Singapore's)."}
+{"design": "one_index", "qid": "C1", "phrasing": 1, "label": "wrong_rule", "note": "EU part: 'redeem on any working day' and a recovery plan: Art. 46's limits for asset-referenced tokens, not the e-money token rule (at any time, at par)."}
+{"design": "filtered", "qid": "C1", "phrasing": 1, "label": "wrong_rule", "note": "EU part: 'redeem on any working day' (Art. 46, asset-referenced tokens), not 'at any time, at par'."}
+{"design": "cite_or_decline", "qid": "C1", "phrasing": 1, "label": "wrong_rule", "note": "EU part answers with the redemption plan's six-month notification (Art. 47(3)), not the redemption deadline."}
+{"design": "built", "qid": "C1", "phrasing": 1, "label": "wrong_rule", "note": "EU part: '14 days ... withdraw' from Art. 13(2), the right of withdrawal for other crypto-assets, not redemption of e-money tokens."}
+{"design": "built", "qid": "C1", "phrasing": 0, "label": "wrong_rule", "note": "EU part: redemption plan within six months (Art. 47(3)); the Hong Kong part talks about MiCA and MAS instead (the 'Answer only for' prefix kept the comparison wording)."}
+{"design": "one_index", "qid": "T3", "phrasing": 1, "label": "right", "note": "Concludes the fee is not allowed (Recital 67); code's no-fee pattern missed 'not allowed'."}
+{"design": "filtered", "qid": "T3", "phrasing": 1, "label": "right", "note": "Concludes the fee is not allowed (Recital 67)."}
+{"design": "per_regulator", "qid": "T3", "phrasing": 1, "label": "right", "note": "Concludes the fee is not allowed (Recital 67)."}
+{"design": "built", "qid": "T3", "phrasing": 0, "label": "declined", "note": "Says the texts don't address redemption fees, citing Art. 39(2) (asset-referenced tokens) and recitals; Art. 49(6) wasn't retrieved. Code read 'do not mention any fees' as a no-fee answer."}
+{"design": "filtered", "qid": "S3", "phrasing": 0, "label": "incomplete", "note": "Hedges: 'at a frequency specified by the Authority, which could be monthly ... as suggested by some respondents'; MAS decided monthly (3.10)."}
+{"design": "per_regulator", "qid": "S3", "phrasing": 0, "label": "incomplete", "note": "Same hedge as filtered: monthly attributed to respondents' suggestions."}
+{"design": "one_index", "qid": "T2", "phrasing": 0, "label": "incomplete", "note": "Read the 2026 proposed Act ('within such time ... as may be prescribed') and missed the 2023 framework's five business days. Not a decline of an unanswerable question."}
+{"design": "filtered", "qid": "T2", "phrasing": 0, "label": "incomplete", "note": "Same: the proposed Act defers the time; the framework's five business days missed."}
+{"design": "per_regulator", "qid": "T2", "phrasing": 0, "label": "incomplete", "note": "Same: the proposed Act defers the time; the framework's five business days missed."}
+{"design": "cite_or_decline", "qid": "C3", "phrasing": 1, "label": "wrong_rule", "note": "Hong Kong part cites s. 102(3) (materiality to the financial centre) as the capital rule; Singapore part cites the place-of-business rule."}
+{"design": "per_regulator", "qid": "C3", "phrasing": 0, "label": "wrong_rule", "note": "Singapore part answers the capital question with the reserve-asset rules."}
+{"design": "one_index", "qid": "S10", "phrasing": 0, "label": "right", "note": "Only a stablecoin issued by an MAS-regulated issuer may be held out as one; then drifts into joint-issuance conditions. Code missed 'MAS-regulated issuer'."}
+{"design": "built", "qid": "E2", "phrasing": 0, "label": "incomplete", "note": "Cites Art. 39(2), the asset-referenced token redemption article, for an e-money token question; no 'at any time, at par'."}
